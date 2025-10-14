@@ -1,0 +1,7 @@
+<suite name="FrameSpace Suite">
+    <test name="Search Test">
+        <classes>
+            <class name="com.framespace.test.SearchTest"/>
+        </classes>
+    </test>
+</suite>

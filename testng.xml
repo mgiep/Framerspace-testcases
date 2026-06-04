@@ -2,6 +2,10 @@
     <test name="Search Test">
         <classes>
             <class name="com.framespace.test.SearchTest"/>
+            <class name="com.framespace.test.LoginTest"/>
+            <class name="com.framespace.test.SignupTest"/>
+            <class name="com.framespace.test.ForgotpassTest"/>
+            <class name="com.framespace.test.CreateCourseTest"/> 
         </classes>
     </test>
 </suite>

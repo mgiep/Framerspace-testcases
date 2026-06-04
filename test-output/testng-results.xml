@@ -1,76 +1,173 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
+<testng-results ignored="0" total="19" passed="19" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-09-23T16:47:41 IST" name="Default suite" finished-at="2025-09-23T16:48:21 IST" duration-ms="39667">
+  <suite started-at="2026-06-04T09:55:17 IST" name="Default suite" finished-at="2026-06-04T09:55:54 IST" duration-ms="36726">
     <groups>
     </groups>
-    <test started-at="2025-09-23T16:47:41 IST" name="Default test" finished-at="2025-09-23T16:48:21 IST" duration-ms="39667">
-      <class name="com.framespace.test.CreateCourseTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.framespace.test.CreateCourseTest@2e3967ea]" started-at="2025-09-23T16:47:41 IST" name="setUp" finished-at="2025-09-23T16:47:51 IST" duration-ms="10286" status="PASS">
+    <test started-at="2026-06-04T09:55:17 IST" name="Default test" finished-at="2026-06-04T09:55:54 IST" duration-ms="36726">
+      <class name="com.framespace.test.AccessibilityTest">
+        <test-method is-config="true" signature="setup()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:18 IST" name="setup" finished-at="2026-06-04T09:55:20 IST" duration-ms="2037" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="testCourseCreationFlow()[pri:0, instance:com.framespace.test.CreateCourseTest@2e3967ea]" started-at="2025-09-23T16:47:51 IST" name="testCourseCreationFlow" finished-at="2025-09-23T16:48:20 IST" duration-ms="28717" status="FAIL">
-          <exception class="org.openqa.selenium.TimeoutException">
-            <message>
-              <![CDATA[Expected condition failed: waiting for visibility of element located by By.cssSelector: .advancedOption (tried for 20 second(s) with 500 milliseconds interval)
-Build info: version: '4.17.0', revision: 'e52b1be057*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.7'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 139.0.7258.155, chrome: {chromedriverVersion: 139.0.7258.154 (9e0d6b2b47f..., userDataDir: C:\Users\manogna.hp\AppData...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:60376}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:60376/devtoo..., se:cdpVersion: 139.0.7258.155, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 1fa6575fbd6a277d015f5e81c6603d49]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.cssSelector: .advancedOption (tried for 20 second(s) with 500 milliseconds interval)
-Build info: version: '4.17.0', revision: 'e52b1be057*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.7'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 139.0.7258.155, chrome: {chromedriverVersion: 139.0.7258.154 (9e0d6b2b47f..., userDataDir: C:\Users\manogna.hp\AppData...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:60376}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:60376/devtoo..., se:cdpVersion: 139.0.7258.155, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 1fa6575fbd6a277d015f5e81c6603d49
-at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
-at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
-at com.framespace.pages.CreateCoursePage.login(CreateCoursePage.java:60)
-at com.framespace.test.CreateCourseTest.testCourseCreationFlow(CreateCourseTest.java:26)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:568)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:227)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:50)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:957)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:200)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:848)
-at org.testng.TestRunner.run(TestRunner.java:621)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:443)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:437)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:397)
-at org.testng.SuiteRunner.run(SuiteRunner.java:336)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1280)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1200)
-at org.testng.TestNG.runSuites(TestNG.java:1114)
-at org.testng.TestNG.run(TestNG.java:1082)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.TimeoutException -->
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:20 IST" name="setUpTest" finished-at="2026-06-04T09:55:22 IST" duration-ms="2142" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- testCourseCreationFlow -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.framespace.test.CreateCourseTest@2e3967ea]" started-at="2025-09-23T16:48:20 IST" name="tearDown" finished-at="2025-09-23T16:48:21 IST" duration-ms="599" status="PASS">
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyBiggerText()[pri:1, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:22 IST" name="verifyBiggerText" finished-at="2026-06-04T09:55:24 IST" duration-ms="1939" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyBiggerText -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:24 IST" name="setUpTest" finished-at="2026-06-04T09:55:24 IST" duration-ms="482" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyContrast()[pri:2, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:24 IST" name="verifyContrast" finished-at="2026-06-04T09:55:26 IST" duration-ms="1946" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyContrast -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:26 IST" name="setUpTest" finished-at="2026-06-04T09:55:26 IST" duration-ms="383" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyInvertColorsFeature()[pri:3, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:26 IST" name="verifyInvertColorsFeature" finished-at="2026-06-04T09:55:27 IST" duration-ms="702" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyInvertColorsFeature -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:27 IST" name="setUpTest" finished-at="2026-06-04T09:55:27 IST" duration-ms="299" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyInvertColorsLevels()[pri:4, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:27 IST" name="verifyInvertColorsLevels" finished-at="2026-06-04T09:55:29 IST" duration-ms="1810" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyInvertColorsLevels -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:29 IST" name="setUpTest" finished-at="2026-06-04T09:55:30 IST" duration-ms="309" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyGrayscale()[pri:5, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:30 IST" name="verifyGrayscale" finished-at="2026-06-04T09:55:31 IST" duration-ms="1842" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyGrayscale -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:31 IST" name="setUpTest" finished-at="2026-06-04T09:55:32 IST" duration-ms="292" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyHighlightLinks()[pri:6, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:32 IST" name="verifyHighlightLinks" finished-at="2026-06-04T09:55:34 IST" duration-ms="1885" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyHighlightLinks -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:34 IST" name="setUpTest" finished-at="2026-06-04T09:55:34 IST" duration-ms="375" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyTextSpacing()[pri:7, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:34 IST" name="verifyTextSpacing" finished-at="2026-06-04T09:55:36 IST" duration-ms="1852" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyTextSpacing -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:36 IST" name="setUpTest" finished-at="2026-06-04T09:55:36 IST" duration-ms="339" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyLineHeight()[pri:8, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:36 IST" name="verifyLineHeight" finished-at="2026-06-04T09:55:38 IST" duration-ms="1853" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyLineHeight -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:38 IST" name="setUpTest" finished-at="2026-06-04T09:55:38 IST" duration-ms="297" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyTextAlign()[pri:9, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:38 IST" name="verifyTextAlign" finished-at="2026-06-04T09:55:40 IST" duration-ms="1955" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyTextAlign -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:40 IST" name="setUpTest" finished-at="2026-06-04T09:55:41 IST" duration-ms="382" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifySaturation()[pri:10, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:41 IST" name="verifySaturation" finished-at="2026-06-04T09:55:43 IST" duration-ms="1945" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySaturation -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:43 IST" name="setUpTest" finished-at="2026-06-04T09:55:43 IST" duration-ms="481" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyBigCursor()[pri:11, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:43 IST" name="verifyBigCursor" finished-at="2026-06-04T09:55:44 IST" duration-ms="721" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyBigCursor -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:44 IST" name="setUpTest" finished-at="2026-06-04T09:55:44 IST" duration-ms="388" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyReadingGuide()[pri:12, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:44 IST" name="verifyReadingGuide" finished-at="2026-06-04T09:55:45 IST" duration-ms="713" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyReadingGuide -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:45 IST" name="setUpTest" finished-at="2026-06-04T09:55:45 IST" duration-ms="495" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyDyslexiaFriendly()[pri:13, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:45 IST" name="verifyDyslexiaFriendly" finished-at="2026-06-04T09:55:46 IST" duration-ms="785" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyDyslexiaFriendly -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:46 IST" name="setUpTest" finished-at="2026-06-04T09:55:47 IST" duration-ms="438" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyTooltips()[pri:14, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:47 IST" name="verifyTooltips" finished-at="2026-06-04T09:55:47 IST" duration-ms="714" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyTooltips -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:47 IST" name="setUpTest" finished-at="2026-06-04T09:55:48 IST" duration-ms="450" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyHideImages()[pri:15, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:48 IST" name="verifyHideImages" finished-at="2026-06-04T09:55:49 IST" duration-ms="690" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyHideImages -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:49 IST" name="setUpTest" finished-at="2026-06-04T09:55:49 IST" duration-ms="467" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyTextToSpeech()[pri:16, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:49 IST" name="verifyTextToSpeech" finished-at="2026-06-04T09:55:50 IST" duration-ms="697" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyTextToSpeech -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:50 IST" name="setUpTest" finished-at="2026-06-04T09:55:50 IST" duration-ms="452" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyAnimations()[pri:17, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:50 IST" name="verifyAnimations" finished-at="2026-06-04T09:55:51 IST" duration-ms="697" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyAnimations -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:51 IST" name="setUpTest" finished-at="2026-06-04T09:55:51 IST" duration-ms="500" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyOversizedWidget()[pri:18, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:51 IST" name="verifyOversizedWidget" finished-at="2026-06-04T09:55:52 IST" duration-ms="706" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyOversizedWidget -->
+        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:52 IST" name="setUpTest" finished-at="2026-06-04T09:55:52 IST" duration-ms="448" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpTest -->
+        <test-method signature="verifyResetAllSettings()[pri:19, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:52 IST" name="verifyResetAllSettings" finished-at="2026-06-04T09:55:54 IST" duration-ms="1247" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyResetAllSettings -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.framespace.test.AccessibilityTest@515c6049]" started-at="2026-06-04T09:55:54 IST" name="tearDown" finished-at="2026-06-04T09:55:54 IST" duration-ms="455" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- com.framespace.test.CreateCourseTest -->
+      </class> <!-- com.framespace.test.AccessibilityTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

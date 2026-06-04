@@ -3,13 +3,16 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.framespace.test.CreateCourseTest">
+      <class name="com.framespace.test.AccessibilityTest">
         <methods>
           <include name="tearDown"/>
-          <include name="testCourseCreationFlow"/>
-          <include name="setUp"/>
+          <include name="setup"/>
+          <include name="setUpTest"/>
+          <include name="verifyBiggerText"/>
+          <include name="verifyLineHeight"/>
+          <include name="verifyTextAlign"/>
         </methods>
-      </class> <!-- com.framespace.test.CreateCourseTest -->
+      </class> <!-- com.framespace.test.AccessibilityTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

@@ -7,9 +7,14 @@
         <methods>
           <include name="tearDown"/>
           <include name="setup"/>
-          <include name="setUpTest"/>
           <include name="verifyBiggerText"/>
+          <include name="setUpTest"/>
+          <include name="verifyContrast"/>
+          <include name="verifySaturation"/>
           <include name="verifyLineHeight"/>
+          <include name="verifyTextSpacing"/>
+          <include name="verifyHighlightLinks"/>
+          <include name="verifyGrayscale"/>
           <include name="verifyTextAlign"/>
         </methods>
       </class> <!-- com.framespace.test.AccessibilityTest -->

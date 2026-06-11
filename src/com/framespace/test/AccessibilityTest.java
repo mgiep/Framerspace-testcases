@@ -7,6 +7,10 @@ import org.testng.annotations.Test;
 
 import com.framespace.base.BaseTest;
 
+import org.testng.annotations.Listeners;
+import com.framespace.utils.TestListener;
+
+@Listeners(TestListener.class)
 public class AccessibilityTest extends BaseTest {
 
     @BeforeMethod
@@ -22,6 +26,10 @@ public class AccessibilityTest extends BaseTest {
     
     private void verifyLevelCardLevels(String cardName)
         throws InterruptedException {
+    	
+    	// for test case test fail
+    	
+//    	 int x = 10 / 0;
 
     By card = By.cssSelector(
             "div[aria-label='Select " + cardName + " card']");
@@ -225,7 +233,7 @@ public class AccessibilityTest extends BaseTest {
 
         driver.findElement(toggle).click();
 
-        Thread.sleep(500);
+        Thread.sleep(100);
 
         String after =
             driver.findElement(toggle).getAttribute("aria-pressed");
@@ -242,13 +250,13 @@ public class AccessibilityTest extends BaseTest {
             By.cssSelector("div[aria-label='Select Invert Colors card']"))
             .click();
 
-        Thread.sleep(500);
+        Thread.sleep(100);
 
         driver.findElement(
             By.cssSelector("button.aw-reset-button"))
             .click();
 
-        Thread.sleep(500);
+        Thread.sleep(100);
 
         String level = driver.findElement(
             By.xpath("//div[@aria-label='Select Invert Colors card']//span[contains(@class,'aw-option-level')]"))

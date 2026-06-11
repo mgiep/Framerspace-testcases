@@ -16,11 +16,11 @@
 
     <dependencies>
         <!-- ✅ Use ONLY the latest Selenium version -->
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-java</artifactId>
-            <version>4.17.0</version>
-        </dependency>
+   <dependency>
+    <groupId>org.seleniumhq.selenium</groupId>
+    <artifactId>selenium-java</artifactId>
+    <version>4.34.0</version>
+</dependency>
 
         <!-- ✅ Latest stable TestNG -->
         <dependency>

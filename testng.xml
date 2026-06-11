@@ -1,6 +1,9 @@
 <suite name="FrameSpace Suite">
     <test name="Search Test">
         <classes>
+        <listeners>
+    <listener class-name="com.framespace.utils.TestListener"/>
+</listeners>
             <class name="com.framespace.test.SearchTest"/>
             <class name="com.framespace.test.LoginTest"/>
             <class name="com.framespace.test.SignupTest"/>

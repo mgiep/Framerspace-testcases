@@ -3,21 +3,14 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.framespace.test.AccessibilityTest">
+      <class name="com.framespace.test.UpdateEmailTest">
         <methods>
+          <include name="setUp"/>
           <include name="tearDown"/>
-          <include name="setup"/>
-          <include name="verifyBiggerText"/>
-          <include name="setUpTest"/>
-          <include name="verifyContrast"/>
-          <include name="verifySaturation"/>
-          <include name="verifyLineHeight"/>
-          <include name="verifyTextSpacing"/>
-          <include name="verifyHighlightLinks"/>
-          <include name="verifyGrayscale"/>
-          <include name="verifyTextAlign"/>
+          <include name="updateEmailSuccessfullyTest"/>
+          <include name="updateEmailWithExistingEmailTest"/>
         </methods>
-      </class> <!-- com.framespace.test.AccessibilityTest -->
+      </class> <!-- com.framespace.test.UpdateEmailTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

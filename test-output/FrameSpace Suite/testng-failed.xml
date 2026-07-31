@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Failed suite [FrameSpace Suite]">
+  <listeners>
+    <listener class-name="com.framespace.utils.TestListener"/>
+  </listeners>
   <test thread-count="5" name="Search Test(failed)">
     <classes>
-      <class name="com.framespace.test.SearchTest">
+      <class name="com.framespace.test.UpdateEmailTest">
         <methods>
+          <include name="setUp"/>
           <include name="tearDown"/>
-          <include name="setup"/>
-          <include name="testSearchWithSpecialSymbols"/>
+          <include name="updateEmailSuccessfullyTest"/>
+          <include name="updateEmailWithExistingEmailTest"/>
         </methods>
-      </class> <!-- com.framespace.test.SearchTest -->
+      </class> <!-- com.framespace.test.UpdateEmailTest -->
     </classes>
   </test> <!-- Search Test(failed) -->
 </suite> <!-- Failed suite [FrameSpace Suite] -->

@@ -55,11 +55,11 @@ function toggleAllBoxes() {
 <body>
 <h2 align='center'>Search Test</h2><table border='1' align="center">
 <tr>
-<td>Tests passed/Failed/Skipped:</td><td>24/0/0</td>
+<td>Tests passed/Failed/Skipped:</td><td>88/1/1</td>
 </tr><tr>
-<td>Started on:</td><td>Fri Jun 12 16:59:36 IST 2026</td>
+<td>Started on:</td><td>Fri Jul 24 10:24:00 IST 2026</td>
 </tr>
-<tr><td>Total time:</td><td>120 seconds (120837 ms)</td>
+<tr><td>Total time:</td><td>701 seconds (701594 ms)</td>
 </tr><tr>
 <td>Included groups:</td><td></td>
 </tr><tr>
@@ -67,6 +67,72 @@ function toggleAllBoxes() {
 </tr>
 </table><p/>
 <small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-failed'>
+<tr><td colspan='4' align='center'><b>FAILED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.framespace.test.UpdateEmailTest.updateEmailWithExistingEmailTest()'><b>updateEmailWithExistingEmailTest</b><br>Test class: com.framespace.test.UpdateEmailTest</td>
+<td><div><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.cssSelector: div[aria-label=&apos;Profile&apos;] (tried for 10 second(s) with 500 milliseconds interval)
+Build info: version: &apos;4.34.0&apos;, revision: &apos;707dcb4246*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.7&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 150.0.7871.186, chrome: {chromedriverVersion: 150.0.7871.124 (9261fd0a595..., userDataDir: C:\Users\Work\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:62149}, goog:processID: 30064, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62149/devtoo..., se:cdpVersion: 150.0.7871.186, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 79f352ec5dd7ed760756bb8b25bd971c
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.framespace.pages.UpdateEmailPage.openUpdateEmailPopup(UpdateEmailPage.java:79)
+	at com.framespace.test.UpdateEmailTest.navigateToUpdateEmail(UpdateEmailTest.java:43)
+	at com.framespace.test.UpdateEmailTest.updateEmailWithExistingEmailTest(UpdateEmailTest.java:49)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 27 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1568012558", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1568012558'><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.cssSelector: div[aria-label=&apos;Profile&apos;] (tried for 10 second(s) with 500 milliseconds interval)
+Build info: version: &apos;4.34.0&apos;, revision: &apos;707dcb4246*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.7&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 150.0.7871.186, chrome: {chromedriverVersion: 150.0.7871.124 (9261fd0a595..., userDataDir: C:\Users\Work\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:62149}, goog:processID: 30064, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62149/devtoo..., se:cdpVersion: 150.0.7871.186, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 79f352ec5dd7ed760756bb8b25bd971c
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.framespace.pages.UpdateEmailPage.openUpdateEmailPopup(UpdateEmailPage.java:79)
+	at com.framespace.test.UpdateEmailTest.navigateToUpdateEmail(UpdateEmailTest.java:43)
+	at com.framespace.test.UpdateEmailTest.updateEmailWithExistingEmailTest(UpdateEmailTest.java:49)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:227)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:50)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:957)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:200)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:848)
+	at org.testng.TestRunner.run(TestRunner.java:621)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:443)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:437)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:397)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:336)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1280)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1200)
+	at org.testng.TestNG.runSuites(TestNG.java:1114)
+	at org.testng.TestNG.run(TestNG.java:1082)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div></td>
+<td>10</td>
+<td>com.framespace.test.UpdateEmailTest@7dcf94f8</td></tr>
+</table><p>
 <table width='100%' border='1' class='invocation-passed'>
 <tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
 <tr><td><b>Test method</b></td>
@@ -76,125 +142,484 @@ function toggleAllBoxes() {
 <td><b>Instance</b></td>
 </tr>
 <tr>
-<td title='com.framespace.test.ForgotpassTest.testInvalidEmailFormat()'><b>testInvalidEmailFormat</b><br>Test class: com.framespace.test.ForgotpassTest</td>
-<td></td>
-<td>0</td>
-<td>com.framespace.test.ForgotpassTest@9d157ff</td></tr>
-<tr>
-<td title='com.framespace.test.SignupTest.testInvalidSignupNoCountry()'><b>testInvalidSignupNoCountry</b><br>Test class: com.framespace.test.SignupTest</td>
-<td></td>
-<td>1</td>
-<td>com.framespace.test.SignupTest@ce5a68e</td></tr>
-<tr>
-<td title='com.framespace.test.CreateCourseTest.testCourseUpdateFlow()'><b>testCourseUpdateFlow</b><br>Test class: com.framespace.test.CreateCourseTest</td>
-<td></td>
-<td>15</td>
-<td>com.framespace.test.CreateCourseTest@5df417a7</td></tr>
-<tr>
-<td title='com.framespace.test.SearchTest.testSearchWithSpecialSymbols()'><b>testSearchWithSpecialSymbols</b><br>Test class: com.framespace.test.SearchTest</td>
-<td></td>
-<td>6</td>
-<td>com.framespace.test.SearchTest@6c6357f9</td></tr>
-<tr>
-<td title='com.framespace.test.SignupTest.testInvalidSignupEmptyAge()'><b>testInvalidSignupEmptyAge</b><br>Test class: com.framespace.test.SignupTest</td>
-<td></td>
-<td>1</td>
-<td>com.framespace.test.SignupTest@ce5a68e</td></tr>
-<tr>
-<td title='com.framespace.test.ForgotpassTest.testValidEmail()'><b>testValidEmail</b><br>Test class: com.framespace.test.ForgotpassTest</td>
-<td></td>
-<td>1</td>
-<td>com.framespace.test.ForgotpassTest@9d157ff</td></tr>
-<tr>
-<td title='com.framespace.test.ForgotpassTest.testInvalidEmailMissingDotCom()'><b>testInvalidEmailMissingDotCom</b><br>Test class: com.framespace.test.ForgotpassTest</td>
-<td></td>
-<td>0</td>
-<td>com.framespace.test.ForgotpassTest@9d157ff</td></tr>
-<tr>
-<td title='com.framespace.test.SearchTest.testSearchFunctionality()'><b>testSearchFunctionality</b><br>Test class: com.framespace.test.SearchTest</td>
-<td></td>
-<td>8</td>
-<td>com.framespace.test.SearchTest@6c6357f9</td></tr>
-<tr>
-<td title='com.framespace.test.ForgotpassTest.testBackToLoginFromForgotPassword()'><b>testBackToLoginFromForgotPassword</b><br>Test class: com.framespace.test.ForgotpassTest</td>
-<td></td>
-<td>0</td>
-<td>com.framespace.test.ForgotpassTest@9d157ff</td></tr>
-<tr>
-<td title='com.framespace.test.CreateCourseTest.testCourseCreationFlow()'><b>testCourseCreationFlow</b><br>Test class: com.framespace.test.CreateCourseTest</td>
-<td></td>
-<td>30</td>
-<td>com.framespace.test.CreateCourseTest@5df417a7</td></tr>
-<tr>
 <td title='com.framespace.test.SignupTest.testInvalidSignupBadEmail()'><b>testInvalidSignupBadEmail</b><br>Test class: com.framespace.test.SignupTest</td>
 <td></td>
 <td>1</td>
-<td>com.framespace.test.SignupTest@ce5a68e</td></tr>
+<td>com.framespace.test.SignupTest@3fc2959f</td></tr>
 <tr>
-<td title='com.framespace.test.SignupTest.testInvalidSignupPasswordMismatch()'><b>testInvalidSignupPasswordMismatch</b><br>Test class: com.framespace.test.SignupTest</td>
+<td title='com.framespace.test.CourseEditorTest.createToggleListBlock()'><b>createToggleListBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
 <td></td>
-<td>1</td>
-<td>com.framespace.test.SignupTest@ce5a68e</td></tr>
+<td>8</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
 <tr>
-<td title='com.framespace.test.LoginTest.testValidLogin()'><b>testValidLogin</b><br>Test class: com.framespace.test.LoginTest</td>
+<td title='com.framespace.test.CourseEditorTest.createGifBlock()'><b>createGifBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
 <td></td>
-<td>0</td>
-<td>com.framespace.test.LoginTest@5d25e6bb</td></tr>
+<td>10</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
 <tr>
-<td title='com.framespace.test.SignupTest.testInvalidSignupEmailMismatch()'><b>testInvalidSignupEmailMismatch</b><br>Test class: com.framespace.test.SignupTest</td>
+<td title='com.framespace.test.CourseEditorTest.createFillInTheBlanksBlock()'><b>createFillInTheBlanksBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
 <td></td>
-<td>1</td>
-<td>com.framespace.test.SignupTest@ce5a68e</td></tr>
+<td>17</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
 <tr>
-<td title='com.framespace.test.SignupTest.testInvalidSignupWithoutAcceptingTerms()'><b>testInvalidSignupWithoutAcceptingTerms</b><br>Test class: com.framespace.test.SignupTest</td>
-<td></td>
-<td>1</td>
-<td>com.framespace.test.SignupTest@ce5a68e</td></tr>
-<tr>
-<td title='com.framespace.test.LoginTest.testInvalidPassword()'><b>testInvalidPassword</b><br>Test class: com.framespace.test.LoginTest</td>
+<td title='com.framespace.test.AccessibilityTest.verifyHideImages()'><b>verifyHideImages</b><br>Test class: com.framespace.test.AccessibilityTest</td>
 <td></td>
 <td>0</td>
-<td>com.framespace.test.LoginTest@5d25e6bb</td></tr>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
 <tr>
-<td title='com.framespace.test.ForgotpassTest.testEmptyEmailInput()'><b>testEmptyEmailInput</b><br>Test class: com.framespace.test.ForgotpassTest</td>
+<td title='com.framespace.test.SearchTest.testSearchFunctionality()'><b>testSearchFunctionality</b><br>Test class: com.framespace.test.SearchTest</td>
 <td></td>
-<td>0</td>
-<td>com.framespace.test.ForgotpassTest@9d157ff</td></tr>
-<tr>
-<td title='com.framespace.test.SignupTest.testInvalidSignupEmptyInstitution()'><b>testInvalidSignupEmptyInstitution</b><br>Test class: com.framespace.test.SignupTest</td>
-<td></td>
-<td>1</td>
-<td>com.framespace.test.SignupTest@ce5a68e</td></tr>
+<td>6</td>
+<td>com.framespace.test.SearchTest@5542c4ed</td></tr>
 <tr>
 <td title='com.framespace.test.LoginTest.testInvalidLogin()'><b>testInvalidLogin</b><br>Test class: com.framespace.test.LoginTest</td>
 <td></td>
-<td>2</td>
-<td>com.framespace.test.LoginTest@5d25e6bb</td></tr>
+<td>1</td>
+<td>com.framespace.test.LoginTest@10683d9d</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyInvertColorsLevels()'><b>verifyInvertColorsLevels</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
 <tr>
 <td title='com.framespace.test.ForgotpassTest.testMalformedSpecialCharEmail()'><b>testMalformedSpecialCharEmail</b><br>Test class: com.framespace.test.ForgotpassTest</td>
 <td></td>
 <td>0</td>
-<td>com.framespace.test.ForgotpassTest@9d157ff</td></tr>
+<td>com.framespace.test.ForgotpassTest@5aa9e4eb</td></tr>
 <tr>
-<td title='com.framespace.test.SignupTest.testValidSignup()'><b>testValidSignup</b><br>Test class: com.framespace.test.SignupTest</td>
+<td title='com.framespace.test.AccessibilityTest.verifyInvertColorsFeature()'><b>verifyInvertColorsFeature</b><br>Test class: com.framespace.test.AccessibilityTest</td>
 <td></td>
-<td>2</td>
-<td>com.framespace.test.SignupTest@ce5a68e</td></tr>
+<td>0</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createDividerBlock()'><b>createDividerBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>5</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createSectionBreakBlock()'><b>createSectionBreakBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>5</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.SignupTest.testInvalidSignupEmptyInstitution()'><b>testInvalidSignupEmptyInstitution</b><br>Test class: com.framespace.test.SignupTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.SignupTest@3fc2959f</td></tr>
+<tr>
+<td title='com.framespace.test.CreateCourseTest.testCourseUpdateFlow()'><b>testCourseUpdateFlow</b><br>Test class: com.framespace.test.CreateCourseTest</td>
+<td></td>
+<td>14</td>
+<td>com.framespace.test.CreateCourseTest@385c9627</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createListBlock()'><b>createListBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>10</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createRequiredScormBlock()'><b>createRequiredScormBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>12</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createFileBlock()'><b>createFileBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>9</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.UpdateProfileTest.updateProfileTest()'><b>updateProfileTest</b><br>Test class: com.framespace.test.UpdateProfileTest</td>
+<td></td>
+<td>30</td>
+<td>com.framespace.test.UpdateProfileTest@229f66ed</td></tr>
+<tr>
+<td title='com.framespace.test.SignupTest.testInvalidSignupEmptyAge()'><b>testInvalidSignupEmptyAge</b><br>Test class: com.framespace.test.SignupTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.SignupTest@3fc2959f</td></tr>
+<tr>
+<td title='com.framespace.test.ManageCohortsTest.addSingleFacilitator()'><b>addSingleFacilitator</b><br>Test class: com.framespace.test.ManageCohortsTest</td>
+<td></td>
+<td>6</td>
+<td>com.framespace.test.ManageCohortsTest@3c9754d8</td></tr>
+<tr>
+<td title='com.framespace.test.SignupTest.testInvalidSignupWithoutAcceptingTerms()'><b>testInvalidSignupWithoutAcceptingTerms</b><br>Test class: com.framespace.test.SignupTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.SignupTest@3fc2959f</td></tr>
+<tr>
+<td title='com.framespace.test.CreateCourseTest.testCourseCreationFlow()'><b>testCourseCreationFlow</b><br>Test class: com.framespace.test.CreateCourseTest</td>
+<td></td>
+<td>30</td>
+<td>com.framespace.test.CreateCourseTest@385c9627</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyTooltips()'><b>verifyTooltips</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyTextToSpeech()'><b>verifyTextToSpeech</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createImageWithTextBlock()'><b>createImageWithTextBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>9</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createWebBookmarkBlock()'><b>createWebBookmarkBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>10</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createEmpathyGameBlock()'><b>createEmpathyGameBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>7</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createAITextResponseBlock()'><b>createAITextResponseBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>12</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createMatchTheFollowingBlock()'><b>createMatchTheFollowingBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>38</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
 <tr>
 <td title='com.framespace.test.SignupTest.testInvalidSignupNoGender()'><b>testInvalidSignupNoGender</b><br>Test class: com.framespace.test.SignupTest</td>
 <td></td>
 <td>1</td>
-<td>com.framespace.test.SignupTest@ce5a68e</td></tr>
+<td>com.framespace.test.SignupTest@3fc2959f</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createVideoBlock()'><b>createVideoBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>9</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.ForgotpassTest.testValidEmail()'><b>testValidEmail</b><br>Test class: com.framespace.test.ForgotpassTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.ForgotpassTest@5aa9e4eb</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createAudioBlock()'><b>createAudioBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>9</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createButtonUrlBlock()'><b>createButtonUrlBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>4</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyOversizedWidget()'><b>verifyOversizedWidget</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createAudioRecordingBlock()'><b>createAudioRecordingBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>8</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.SignupTest.testValidSignup()'><b>testValidSignup</b><br>Test class: com.framespace.test.SignupTest</td>
+<td></td>
+<td>2</td>
+<td>com.framespace.test.SignupTest@3fc2959f</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createSurveyMonkeyBlock()'><b>createSurveyMonkeyBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>10</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyLineHeight()'><b>verifyLineHeight</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createScormBlock()'><b>createScormBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>10</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createYoutubeIframeBlock()'><b>createYoutubeIframeBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>7</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createPeerEvaluationBlock()'><b>createPeerEvaluationBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>9</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createGandhiBotBlock()'><b>createGandhiBotBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>7</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createMCQBlock()'><b>createMCQBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>13</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyHighlightLinks()'><b>verifyHighlightLinks</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createComicStripImageBlock()'><b>createComicStripImageBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>8</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyBiggerText()'><b>verifyBiggerText</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>2</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createAdvancedFillInTheBlanksBlock()'><b>createAdvancedFillInTheBlanksBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>14</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.ManageCohortsTest.createCohort()'><b>createCohort</b><br>Test class: com.framespace.test.ManageCohortsTest</td>
+<td></td>
+<td>14</td>
+<td>com.framespace.test.ManageCohortsTest@3c9754d8</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createGridBlock()'><b>createGridBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>9</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyBigCursor()'><b>verifyBigCursor</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createRichText()'><b>createRichText</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>5</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.ForgotpassTest.testEmptyEmailInput()'><b>testEmptyEmailInput</b><br>Test class: com.framespace.test.ForgotpassTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.ForgotpassTest@5aa9e4eb</td></tr>
+<tr>
+<td title='com.framespace.test.LoginTest.testInvalidPassword()'><b>testInvalidPassword</b><br>Test class: com.framespace.test.LoginTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.LoginTest@10683d9d</td></tr>
 <tr>
 <td title='com.framespace.test.SignupTest.testInvalidSignupShortPassword()'><b>testInvalidSignupShortPassword</b><br>Test class: com.framespace.test.SignupTest</td>
 <td></td>
 <td>1</td>
-<td>com.framespace.test.SignupTest@ce5a68e</td></tr>
+<td>com.framespace.test.SignupTest@3fc2959f</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createTextResponseBlock()'><b>createTextResponseBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>10</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.ManageCohortsTest.addMultipleFacilitators()'><b>addMultipleFacilitators</b><br>Test class: com.framespace.test.ManageCohortsTest</td>
+<td></td>
+<td>7</td>
+<td>com.framespace.test.ManageCohortsTest@3c9754d8</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyDyslexiaFriendly()'><b>verifyDyslexiaFriendly</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createAdvancedMatchTheFollowingHorizontalBlock()'><b>createAdvancedMatchTheFollowingHorizontalBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>27</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createAdvancedMatchTheFollowingVerticalBlock()'><b>createAdvancedMatchTheFollowingVerticalBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>31</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createNativeEmbedYoutubeBlock()'><b>createNativeEmbedYoutubeBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>9</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.ForgotpassTest.testInvalidEmailFormat()'><b>testInvalidEmailFormat</b><br>Test class: com.framespace.test.ForgotpassTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.ForgotpassTest@5aa9e4eb</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyContrast()'><b>verifyContrast</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createModuleContainer()'><b>createModuleContainer</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>12</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyTextAlign()'><b>verifyTextAlign</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyReadingGuide()'><b>verifyReadingGuide</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createFSFormBlock()'><b>createFSFormBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>9</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createNativeEmbedPadletBlock()'><b>createNativeEmbedPadletBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>9</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.LoginTest.testValidLogin()'><b>testValidLogin</b><br>Test class: com.framespace.test.LoginTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.LoginTest@10683d9d</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyGrayscale()'><b>verifyGrayscale</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifySaturation()'><b>verifySaturation</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.SignupTest.testInvalidSignupEmailMismatch()'><b>testInvalidSignupEmailMismatch</b><br>Test class: com.framespace.test.SignupTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.SignupTest@3fc2959f</td></tr>
 <tr>
 <td title='com.framespace.test.LoginTest.testBlankFields()'><b>testBlankFields</b><br>Test class: com.framespace.test.LoginTest</td>
 <td></td>
 <td>0</td>
-<td>com.framespace.test.LoginTest@5d25e6bb</td></tr>
+<td>com.framespace.test.LoginTest@10683d9d</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyAnimations()'><b>verifyAnimations</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createVideoRecordingBlock()'><b>createVideoRecordingBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>8</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createEmbededCodeBlock()'><b>createEmbededCodeBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>7</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.SearchTest.testSearchWithSpecialSymbols()'><b>testSearchWithSpecialSymbols</b><br>Test class: com.framespace.test.SearchTest</td>
+<td></td>
+<td>6</td>
+<td>com.framespace.test.SearchTest@5542c4ed</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createComicStripTextBlock()'><b>createComicStripTextBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>7</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.ForgotpassTest.testBackToLoginFromForgotPassword()'><b>testBackToLoginFromForgotPassword</b><br>Test class: com.framespace.test.ForgotpassTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.ForgotpassTest@5aa9e4eb</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyTextSpacing()'><b>verifyTextSpacing</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.SignupTest.testInvalidSignupNoCountry()'><b>testInvalidSignupNoCountry</b><br>Test class: com.framespace.test.SignupTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.SignupTest@3fc2959f</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createUploadFileBlock()'><b>createUploadFileBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>9</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createBlockCarousel()'><b>createBlockCarousel</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>5</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.SignupTest.testInvalidSignupPasswordMismatch()'><b>testInvalidSignupPasswordMismatch</b><br>Test class: com.framespace.test.SignupTest</td>
+<td></td>
+<td>1</td>
+<td>com.framespace.test.SignupTest@3fc2959f</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createPasteBlock()'><b>createPasteBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>7</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+<tr>
+<td title='com.framespace.test.AccessibilityTest.verifyResetAllSettings()'><b>verifyResetAllSettings</b><br>Test class: com.framespace.test.AccessibilityTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.AccessibilityTest@139982de</td></tr>
+<tr>
+<td title='com.framespace.test.ForgotpassTest.testInvalidEmailMissingDotCom()'><b>testInvalidEmailMissingDotCom</b><br>Test class: com.framespace.test.ForgotpassTest</td>
+<td></td>
+<td>0</td>
+<td>com.framespace.test.ForgotpassTest@5aa9e4eb</td></tr>
+<tr>
+<td title='com.framespace.test.CourseEditorTest.createComicStripBlock()'><b>createComicStripBlock</b><br>Test class: com.framespace.test.CourseEditorTest</td>
+<td></td>
+<td>9</td>
+<td>com.framespace.test.CourseEditorTest@15de0b3c</td></tr>
+</table><p>
+<table width='100%' border='1' class='invocation-skipped'>
+<tr><td colspan='4' align='center'><b>SKIPPED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.framespace.test.UpdateEmailTest.updateEmailSuccessfullyTest()'><b>updateEmailSuccessfullyTest</b><br>Test class: com.framespace.test.UpdateEmailTest</td>
+<td><div><pre>java.lang.Throwable: Method com.framespace.test.UpdateEmailTest.updateEmailSuccessfullyTest() on instance com.framespace.test.UpdateEmailTest@7dcf94f8 depends on not successfully finished methods 
+[com.framespace.test.UpdateEmailTest.updateEmailWithExistingEmailTest() on instance com.framespace.test.UpdateEmailTest@7dcf94f8]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 18 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace277024080", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace277024080'><pre>java.lang.Throwable: Method com.framespace.test.UpdateEmailTest.updateEmailSuccessfullyTest() on instance com.framespace.test.UpdateEmailTest@7dcf94f8 depends on not successfully finished methods 
+[com.framespace.test.UpdateEmailTest.updateEmailWithExistingEmailTest() on instance com.framespace.test.UpdateEmailTest@7dcf94f8]
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:156)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:848)
+	at org.testng.TestRunner.run(TestRunner.java:621)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:443)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:437)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:397)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:336)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1280)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1200)
+	at org.testng.TestNG.runSuites(TestNG.java:1114)
+	at org.testng.TestNG.run(TestNG.java:1082)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div></td>
+<td>0</td>
+<td>com.framespace.test.UpdateEmailTest@7dcf94f8</td></tr>
 </table><p>
 </body>
 </html>

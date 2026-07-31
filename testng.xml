@@ -1,14 +1,23 @@
 <suite name="FrameSpace Suite">
-    <test name="Search Test">
-        <classes>
-        <listeners>
-    <listener class-name="com.framespace.utils.TestListener"/>
-</listeners>
-            <class name="com.framespace.test.SearchTest"/>
-            <class name="com.framespace.test.LoginTest"/>
-            <class name="com.framespace.test.SignupTest"/>
-            <class name="com.framespace.test.ForgotpassTest"/>
-            <class name="com.framespace.test.CreateCourseTest"/> 
-        </classes>
-    </test>
+
+	<listeners>
+		<listener class-name="com.framespace.utils.TestListener" />
+	</listeners>
+
+	<test name="Search Test">
+		<classes>
+
+			<class name="com.framespace.test.SearchTest" />
+			<class name="com.framespace.test.LoginTest" />
+			<class name="com.framespace.test.SignupTest" />
+			<class name="com.framespace.test.ForgotpassTest" />
+			<class name="com.framespace.test.CreateCourseTest" />
+			<class name="com.framespace.test.AccessibilityTest" />
+			<class name="com.framespace.test.UpdateEmailTest" />
+			<class name="com.framespace.test.UpdateProfileTest" />
+			<class name="com.framespace.test.CourseEditorTest" />
+			<class name="com.framespace.test.ManageCourseTest" />
+			<class name="com.framespace.test.ManageCohortsTest" />
+		</classes>
+	</test>
 </suite>

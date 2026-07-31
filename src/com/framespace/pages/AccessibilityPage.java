@@ -9,95 +9,71 @@ import com.framespace.base.BaseTest;
 
 public class AccessibilityTest extends BaseTest {
 
-   @BeforeMethod
-public void setUpTest() {
+	@BeforeMethod
+	public void setUpTest() {
 
-    driver.get("https://fsui.framerspace.com/");
+		driver.get("https://fsui.framerspace.com/");
 
-    driver.findElement(
-        By.xpath("//*[@id='accessibility-widget-root']/div/button"))
-        .click();
-}
+		driver.findElement(By.xpath("//*[@id='accessibility-widget-root']/div/button")).click();
+	}
 
-    @Test   
-    public void verifyInvertColorsFeature() throws InterruptedException {
+	@Test
+	public void verifyInvertColorsFeature() throws InterruptedException {
 
-        By invertColorsCard = By.cssSelector(
-            "div[aria-label='Select Invert Colors card']"
-        );
+		By invertColorsCard = By.cssSelector("div[aria-label='Select Invert Colors card']");
 
-        By invertColorsLevel = By.xpath(
-            "//div[@aria-label='Select Invert Colors card']//span[contains(@class,'aw-option-level')]"
-        );
+		By invertColorsLevel = By
+				.xpath("//div[@aria-label='Select Invert Colors card']//span[contains(@class,'aw-option-level')]");
 
-        String beforeLevel =
-                driver.findElement(invertColorsLevel).getText();
+		String beforeLevel = driver.findElement(invertColorsLevel).getText();
 
-        System.out.println("Before Click : " + beforeLevel);
+		System.out.println("Before Click : " + beforeLevel);
 
-        driver.findElement(invertColorsCard).click();
+		driver.findElement(invertColorsCard).click();
 
-        Thread.sleep(1000);
+		Thread.sleep(1000);
 
-        String afterLevel =
-                driver.findElement(invertColorsLevel).getText();
+		String afterLevel = driver.findElement(invertColorsLevel).getText();
 
-        System.out.println("After Click : " + afterLevel);
+		System.out.println("After Click : " + afterLevel);
 
-        Assert.assertNotEquals(
-                afterLevel,
-                beforeLevel,
-                "Invert Colors level did not change");
-    }
-    
-    private void verifyLevelCard(String cardName) throws InterruptedException {
+		Assert.assertNotEquals(afterLevel, beforeLevel, "Invert Colors level did not change");
+	}
 
-        By card = By.cssSelector(
-                "div[aria-label='Select " + cardName + " card']");
+	private void verifyLevelCard(String cardName) throws InterruptedException {
 
-        By level = By.xpath(
-                "//div[@aria-label='Select " + cardName +
-                " card']//span[contains(@class,'aw-option-level')]");
+		By card = By.cssSelector("div[aria-label='Select " + cardName + " card']");
 
-        String before =
-                driver.findElement(level).getText();
+		By level = By
+				.xpath("//div[@aria-label='Select " + cardName + " card']//span[contains(@class,'aw-option-level')]");
 
-        driver.findElement(card).click();
+		String before = driver.findElement(level).getText();
 
-        Thread.sleep(3000);
+		driver.findElement(card).click();
 
-        String after =
-                driver.findElement(level).getText();
+		Thread.sleep(3000);
 
-        Assert.assertNotEquals(
-                after,
-                before,
-                cardName + " level did not change");
+		String after = driver.findElement(level).getText();
 
-        System.out.println("✅ " + cardName + " verified.");
-    }
+		Assert.assertNotEquals(after, before, cardName + " level did not change");
 
-    private void verifyToggle(String toggleName)
-            throws InterruptedException {
+		System.out.println("✅ " + cardName + " verified.");
+	}
 
-        By toggle = By.cssSelector(
-                "button[aria-label='Toggle " + toggleName + "']");
+	private void verifyToggle(String toggleName) throws InterruptedException {
 
-        String before =
-                driver.findElement(toggle).getText();
+		By toggle = By.cssSelector("button[aria-label='Toggle " + toggleName + "']");
 
-        driver.findElement(toggle).click();
+		String before = driver.findElement(toggle).getText();
 
-        Thread.sleep(3000);
+		driver.findElement(toggle).click();
 
-        String after =
-                driver.findElement(toggle).getText();
+		Thread.sleep(3000);
 
-        Assert.assertNotEquals(
-                after,
-                before,
-                toggleName + " toggle did not change");
+		String after = driver.findElement(toggle).getText();
 
-        System.out.println("✅ " + toggleName + " verified.");
-    }
+		Assert.assertNotEquals(after, before, toggleName + " toggle did not change");
+
+		System.out.println("✅ " + toggleName + " verified.");
+	}
 }

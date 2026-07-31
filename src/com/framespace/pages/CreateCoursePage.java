@@ -292,30 +292,27 @@ public class CreateCoursePage {
 	    durationInput.sendKeys(Keys.DELETE);
 	    durationInput.sendKeys(duration);
 	}
-   public void saveCourse() {
-	   
-	   // create error line for test
-	   
+
+	public void saveCourse() {
+
+		// create error line for test
+
 //	   int x = 10 / 0;
 
-	    pause(1);
+		pause(1);
 
-	    WebElement save =
-	            driver.findElement(saveButton);
-	    
-	    
-	    // error line for test error for listner
-	    
+		WebElement save = driver.findElement(saveButton);
+
+		// error line for test error for listner
+
 //	    ((JavascriptExecutor)driver)
 //        .executeScript("arguments[0].click();", save);
 
-	    ((JavascriptExecutor)driver)
-	            .executeScript("arguments[0].scrollIntoView(true);", save);
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", save);
 
-	    pause(1);
+		pause(1);
 
-	    ((JavascriptExecutor)driver)
-	            .executeScript("arguments[0].click();", save);
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", save);
 	}
    
    public void openManagedCourses() {

@@ -12,216 +12,156 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.Keys;
 import java.util.List;
 
-
 public class UpdateEmailPage {
 
-    WebDriver driver;
+	WebDriver driver;
 
-    public UpdateEmailPage(WebDriver driver) {
-        this.driver = driver;
-    }
+	public UpdateEmailPage(WebDriver driver) {
+		this.driver = driver;
+	}
 
-    // Resume Popup Close
-    By resumePopupClose =
-            By.xpath("//button[.//*[contains(@data-testid,'CloseIcon')]]");
+	// Resume Popup Close
+	By resumePopupClose = By.xpath("//button[.//*[contains(@data-testid,'CloseIcon')]]");
 
-    // Profile Icon
-    By profileIcon = By.cssSelector("div[aria-label='Profile']");
-    
-    By updateEmailOption =
-            By.xpath("//div[contains(@class,'profileList') and normalize-space()='Update Email']");
+	// Profile Icon
+	By profileIcon = By.cssSelector("div[aria-label='Profile']");
 
-    // Email Field inside popup
-    By emailField =
-            By.xpath("//input[@placeholder='Email']");
+	By updateEmailOption = By.xpath("//div[contains(@class,'profileList') and normalize-space()='Update Email']");
 
-    // Save Email Button
-    By saveEmailButton =
-            By.xpath("//button[contains(text(),'Save Email')]");
+	// Email Field inside popup
+	By emailField = By.xpath("//input[@placeholder='Email']");
 
-    // Success Message (Update after checking actual toast)
-    By successMessage =
-            By.xpath("//*[contains(text(),'Your email has been successfully updated')]");
-    
-    By existingEmailError =
-            By.xpath(
-                "//*[contains(text(),'The email is already being used by other user')]");
+	// Save Email Button
+	By saveEmailButton = By.xpath("//button[contains(text(),'Save Email')]");
 
-    public void handlePopups() {
+	// Success Message (Update after checking actual toast)
+	By successMessage = By.xpath("//*[contains(text(),'Your email has been successfully updated')]");
 
-    WebDriverWait wait =
-            new WebDriverWait(driver,
-                    Duration.ofSeconds(5));
+	By existingEmailError = By.xpath("//*[contains(text(),'The email is already being used by other user')]");
 
-    try {
+	public void handlePopups() {
 
-        while (true) {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
 
-            List<WebElement> closeButtons =
-                    driver.findElements(
-                            By.xpath(
-                                "//button[.//*[contains(@data-testid,'CloseIcon')]]"));
+		try {
 
-            if (closeButtons.isEmpty()) {
+			while (true) {
 
-                System.out.println(
-                        "No more popups found");
+				List<WebElement> closeButtons = driver
+						.findElements(By.xpath("//button[.//*[contains(@data-testid,'CloseIcon')]]"));
 
-                break;
-            }
+				if (closeButtons.isEmpty()) {
 
-            WebElement closeBtn =
-                    wait.until(
-                            ExpectedConditions.elementToBeClickable(
-                                    closeButtons.get(0)));
+					System.out.println("No more popups found");
 
-            ((JavascriptExecutor) driver)
-                    .executeScript(
-                            "arguments[0].click();",
-                            closeBtn);
+					break;
+				}
 
-            System.out.println(
-                    "Popup closed");
+				WebElement closeBtn = wait.until(ExpectedConditions.elementToBeClickable(closeButtons.get(0)));
 
-            Thread.sleep(2000);
-        }
+				((JavascriptExecutor) driver).executeScript("arguments[0].click();", closeBtn);
 
-    } catch (Exception e) {
+				System.out.println("Popup closed");
 
-        System.out.println(
-                "Popup handling completed");
-    }
-}
-    public void openUpdateEmailPopup() {
+				Thread.sleep(2000);
+			}
 
-    WebDriverWait wait =
-            new WebDriverWait(driver,
-                    Duration.ofSeconds(10));
+		} catch (Exception e) {
 
-    WebElement profile =
-            wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            profileIcon));
+			System.out.println("Popup handling completed");
+		}
+	}
 
-    ((JavascriptExecutor) driver)
-            .executeScript(
-                    "arguments[0].scrollIntoView({block:'center'});",
-                    profile);
+	public void openUpdateEmailPopup() {
 
-    ((JavascriptExecutor) driver)
-            .executeScript(
-                    "arguments[0].click();",
-                    profile);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-    System.out.println("Profile clicked");
+		WebElement profile = wait.until(ExpectedConditions.elementToBeClickable(profileIcon));
 
-    pause(2);
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", profile);
 
-    WebElement updateEmail =
-            wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            updateEmailOption));
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", profile);
 
-    ((JavascriptExecutor) driver)
-            .executeScript(
-                    "arguments[0].click();",
-                    updateEmail);
+		System.out.println("Profile clicked");
 
-    System.out.println("Update Email clicked");
+		pause(2);
 
-    pause(2);
-}
-    private void pause(int seconds) {
+		WebElement updateEmail = wait.until(ExpectedConditions.elementToBeClickable(updateEmailOption));
 
-        try {
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", updateEmail);
 
-            Thread.sleep(seconds * 1000);
+		System.out.println("Update Email clicked");
 
-        } catch (InterruptedException e) {
+		pause(2);
+	}
 
-            e.printStackTrace();
-        }
-    }
+	private void pause(int seconds) {
 
-   public void updateEmail(String email) {
+		try {
 
-    WebDriverWait wait =
-            new WebDriverWait(driver,
-                    Duration.ofSeconds(10));
+			Thread.sleep(seconds * 1000);
 
-    WebElement emailInput =
-            wait.until(
-                    ExpectedConditions.visibilityOfElementLocated(
-                            emailField));
+		} catch (InterruptedException e) {
 
-    emailInput.click();
+			e.printStackTrace();
+		}
+	}
 
-    emailInput.sendKeys(Keys.CONTROL + "a");
+	public void updateEmail(String email) {
 
-    emailInput.sendKeys(Keys.BACK_SPACE);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-    emailInput.sendKeys(email);
+		WebElement emailInput = wait.until(ExpectedConditions.visibilityOfElementLocated(emailField));
 
-    System.out.println(
-            "New Email Entered: " + email);
+		emailInput.click();
 
-    pause(2);
-}
+		emailInput.sendKeys(Keys.CONTROL + "a");
 
-    public void saveEmail() {
+		emailInput.sendKeys(Keys.BACK_SPACE);
 
-        WebDriverWait wait =
-                new WebDriverWait(driver,
-                        Duration.ofSeconds(10));
+		emailInput.sendKeys(email);
 
-        WebElement saveBtn =
-                wait.until(
-                        ExpectedConditions.elementToBeClickable(
-                                saveEmailButton));
+		System.out.println("New Email Entered: " + email);
 
-        ((JavascriptExecutor) driver)
-                .executeScript(
-                        "arguments[0].click();",
-                        saveBtn);
+		pause(2);
+	}
 
-        System.out.println("Save Email clicked");
-    }
+	public void saveEmail() {
 
-    public boolean isEmailUpdatedSuccessfully() {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-    try {
+		WebElement saveBtn = wait.until(ExpectedConditions.elementToBeClickable(saveEmailButton));
 
-        WebDriverWait wait =
-                new WebDriverWait(driver,
-                        Duration.ofSeconds(15));
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", saveBtn);
 
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        successMessage))
-                .isDisplayed();
+		System.out.println("Save Email clicked");
+	}
 
-    } catch (Exception e) {
+	public boolean isEmailUpdatedSuccessfully() {
 
-        return false;
-    }
-}
-    
-    public boolean isExistingEmailErrorDisplayed() {
+		try {
 
-        try {
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 
-            WebDriverWait wait =
-                    new WebDriverWait(driver,
-                            Duration.ofSeconds(15));
+			return wait.until(ExpectedConditions.visibilityOfElementLocated(successMessage)).isDisplayed();
 
-            return wait.until(
-                    ExpectedConditions.visibilityOfElementLocated(
-                            existingEmailError))
-                    .isDisplayed();
+		} catch (Exception e) {
 
-        } catch (Exception e) {
+			return false;
+		}
+	}
 
-            return false;
-        }
-    }
+	public boolean isExistingEmailErrorDisplayed() {
+
+		try {
+
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+			return wait.until(ExpectedConditions.visibilityOfElementLocated(existingEmailError)).isDisplayed();
+
+		} catch (Exception e) {
+
+			return false;
+		}
+	}
 }

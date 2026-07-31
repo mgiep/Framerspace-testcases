@@ -1,245 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="24" passed="24" failed="0" skipped="0">
+<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-06-12T16:59:36 IST" name="FrameSpace Suite" finished-at="2026-06-12T17:01:37 IST" duration-ms="120837">
+  <suite started-at="2026-07-31T16:47:17 IST" name="Default suite" finished-at="2026-07-31T16:49:38 IST" duration-ms="140977">
     <groups>
     </groups>
-    <test started-at="2026-06-12T16:59:36 IST" name="Search Test" finished-at="2026-06-12T17:01:37 IST" duration-ms="120837">
-      <class name="com.framespace.test.LoginTest">
-        <test-method is-config="true" signature="setup()[pri:0, instance:com.framespace.test.LoginTest@5d25e6bb]" started-at="2026-06-12T16:59:57 IST" name="setup" finished-at="2026-06-12T16:59:57 IST" duration-ms="826" status="PASS">
+    <test started-at="2026-07-31T16:47:17 IST" name="Default test" finished-at="2026-07-31T16:49:38 IST" duration-ms="140977">
+      <class name="com.framespace.test.ManageCourseTest">
+        <test-method is-config="true" signature="setup()[pri:0, instance:com.framespace.test.ManageCourseTest@7b2bbc3]" started-at="2026-07-31T16:47:17 IST" name="setup" finished-at="2026-07-31T16:47:30 IST" duration-ms="12418" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setup -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.LoginTest@5d25e6bb]" started-at="2026-06-12T16:59:57 IST" name="setUpTest" finished-at="2026-06-12T16:59:58 IST" duration-ms="172" status="PASS">
+        <test-method signature="verifyCopyCourseLink()[pri:1, instance:com.framespace.test.ManageCourseTest@7b2bbc3]" started-at="2026-07-31T16:47:30 IST" name="verifyCopyCourseLink" finished-at="2026-07-31T16:47:32 IST" duration-ms="2113" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testInvalidLogin()[pri:1, instance:com.framespace.test.LoginTest@5d25e6bb]" started-at="2026-06-12T16:59:58 IST" name="testInvalidLogin" finished-at="2026-06-12T17:00:01 IST" duration-ms="2985" status="PASS">
+        </test-method> <!-- verifyCopyCourseLink -->
+        <test-method signature="verifyViewCourse()[pri:2, instance:com.framespace.test.ManageCourseTest@7b2bbc3]" started-at="2026-07-31T16:47:32 IST" name="verifyViewCourse" finished-at="2026-07-31T16:47:39 IST" duration-ms="7330" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- testInvalidLogin -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.LoginTest@5d25e6bb]" started-at="2026-06-12T17:00:01 IST" name="setUpTest" finished-at="2026-06-12T17:00:01 IST" duration-ms="275" status="PASS">
+        </test-method> <!-- verifyViewCourse -->
+        <test-method signature="verifySimpleAssessmentDashboard()[pri:3, instance:com.framespace.test.ManageCourseTest@7b2bbc3]" started-at="2026-07-31T16:47:39 IST" name="verifySimpleAssessmentDashboard" finished-at="2026-07-31T16:47:48 IST" duration-ms="8832" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testInvalidPassword()[pri:2, instance:com.framespace.test.LoginTest@5d25e6bb]" started-at="2026-06-12T17:00:01 IST" name="testInvalidPassword" finished-at="2026-06-12T17:00:01 IST" duration-ms="518" status="PASS">
+        </test-method> <!-- verifySimpleAssessmentDashboard -->
+        <test-method signature="verifyAdvancedAssessmentDashboard()[pri:4, instance:com.framespace.test.ManageCourseTest@7b2bbc3]" started-at="2026-07-31T16:47:48 IST" name="verifyAdvancedAssessmentDashboard" finished-at="2026-07-31T16:48:03 IST" duration-ms="14604" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- testInvalidPassword -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.LoginTest@5d25e6bb]" started-at="2026-06-12T17:00:01 IST" name="setUpTest" finished-at="2026-06-12T17:00:02 IST" duration-ms="202" status="PASS">
+        </test-method> <!-- verifyAdvancedAssessmentDashboard -->
+        <test-method signature="verifyApproveLearnerRequest()[pri:5, instance:com.framespace.test.ManageCourseTest@7b2bbc3]" started-at="2026-07-31T16:48:03 IST" name="verifyApproveLearnerRequest" finished-at="2026-07-31T16:48:17 IST" duration-ms="14175" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testBlankFields()[pri:3, instance:com.framespace.test.LoginTest@5d25e6bb]" started-at="2026-06-12T17:00:02 IST" name="testBlankFields" finished-at="2026-06-12T17:00:02 IST" duration-ms="4" status="PASS">
+        </test-method> <!-- verifyApproveLearnerRequest -->
+        <test-method signature="verifyCreateDiscussionTopic()[pri:6, instance:com.framespace.test.ManageCourseTest@7b2bbc3]" started-at="2026-07-31T16:48:17 IST" name="verifyCreateDiscussionTopic" finished-at="2026-07-31T16:48:33 IST" duration-ms="16268" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- testBlankFields -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.LoginTest@5d25e6bb]" started-at="2026-06-12T17:00:02 IST" name="setUpTest" finished-at="2026-06-12T17:00:02 IST" duration-ms="198" status="PASS">
+        </test-method> <!-- verifyCreateDiscussionTopic -->
+        <test-method signature="verifyViewAndCopyJsonLink()[pri:7, instance:com.framespace.test.ManageCourseTest@7b2bbc3]" started-at="2026-07-31T16:48:33 IST" name="verifyViewAndCopyJsonLink" finished-at="2026-07-31T16:49:13 IST" duration-ms="39676" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testValidLogin()[pri:4, instance:com.framespace.test.LoginTest@5d25e6bb]" started-at="2026-06-12T17:00:02 IST" name="testValidLogin" finished-at="2026-06-12T17:00:02 IST" duration-ms="601" status="PASS">
+        </test-method> <!-- verifyViewAndCopyJsonLink -->
+        <test-method signature="verifyCreateCopyCourse()[pri:8, instance:com.framespace.test.ManageCourseTest@7b2bbc3]" started-at="2026-07-31T16:49:13 IST" name="verifyCreateCopyCourse" finished-at="2026-07-31T16:49:38 IST" duration-ms="24851" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- testValidLogin -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.framespace.test.LoginTest@5d25e6bb]" started-at="2026-06-12T17:00:02 IST" name="tearDown" finished-at="2026-06-12T17:00:03 IST" duration-ms="282" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-      </class> <!-- com.framespace.test.LoginTest -->
-      <class name="com.framespace.test.ForgotpassTest">
-        <test-method is-config="true" signature="setup()[pri:0, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:25 IST" name="setup" finished-at="2026-06-12T17:00:26 IST" duration-ms="858" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setup -->
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:26 IST" name="setUp" finished-at="2026-06-12T17:00:29 IST" duration-ms="2510" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="testValidEmail()[pri:1, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:29 IST" name="testValidEmail" finished-at="2026-06-12T17:00:30 IST" duration-ms="1421" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testValidEmail -->
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:30 IST" name="setUp" finished-at="2026-06-12T17:00:30 IST" duration-ms="309" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="testInvalidEmailFormat()[pri:2, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:30 IST" name="testInvalidEmailFormat" finished-at="2026-06-12T17:00:31 IST" duration-ms="498" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testInvalidEmailFormat -->
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:31 IST" name="setUp" finished-at="2026-06-12T17:00:31 IST" duration-ms="202" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="testEmptyEmailInput()[pri:3, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:31 IST" name="testEmptyEmailInput" finished-at="2026-06-12T17:00:32 IST" duration-ms="471" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testEmptyEmailInput -->
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:32 IST" name="setUp" finished-at="2026-06-12T17:00:32 IST" duration-ms="167" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="testInvalidEmailMissingDotCom()[pri:4, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:32 IST" name="testInvalidEmailMissingDotCom" finished-at="2026-06-12T17:00:32 IST" duration-ms="530" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testInvalidEmailMissingDotCom -->
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:32 IST" name="setUp" finished-at="2026-06-12T17:00:33 IST" duration-ms="188" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="testBackToLoginFromForgotPassword()[pri:5, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:33 IST" name="testBackToLoginFromForgotPassword" finished-at="2026-06-12T17:00:33 IST" duration-ms="345" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testBackToLoginFromForgotPassword -->
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:33 IST" name="setUp" finished-at="2026-06-12T17:00:33 IST" duration-ms="179" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="testMalformedSpecialCharEmail()[pri:6, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:33 IST" name="testMalformedSpecialCharEmail" finished-at="2026-06-12T17:00:34 IST" duration-ms="455" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testMalformedSpecialCharEmail -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.framespace.test.ForgotpassTest@9d157ff]" started-at="2026-06-12T17:00:34 IST" name="tearDown" finished-at="2026-06-12T17:00:34 IST" duration-ms="289" status="PASS">
+        </test-method> <!-- verifyCreateCopyCourse -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.framespace.test.ManageCourseTest@7b2bbc3]" started-at="2026-07-31T16:49:38 IST" name="tearDown" finished-at="2026-07-31T16:49:38 IST" duration-ms="622" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- com.framespace.test.ForgotpassTest -->
-      <class name="com.framespace.test.SearchTest">
-        <test-method is-config="true" signature="setup()[pri:0, instance:com.framespace.test.SearchTest@6c6357f9]" started-at="2026-06-12T16:59:36 IST" name="setup" finished-at="2026-06-12T16:59:41 IST" duration-ms="4760" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setup -->
-        <test-method signature="testSearchFunctionality()[pri:0, instance:com.framespace.test.SearchTest@6c6357f9]" started-at="2026-06-12T16:59:41 IST" name="testSearchFunctionality" finished-at="2026-06-12T16:59:50 IST" duration-ms="8589" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSearchFunctionality -->
-        <test-method signature="testSearchWithSpecialSymbols()[pri:0, instance:com.framespace.test.SearchTest@6c6357f9]" started-at="2026-06-12T16:59:50 IST" name="testSearchWithSpecialSymbols" finished-at="2026-06-12T16:59:56 IST" duration-ms="6339" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSearchWithSpecialSymbols -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.framespace.test.SearchTest@6c6357f9]" started-at="2026-06-12T16:59:56 IST" name="tearDown" finished-at="2026-06-12T16:59:57 IST" duration-ms="410" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-      </class> <!-- com.framespace.test.SearchTest -->
-      <class name="com.framespace.test.SignupTest">
-        <test-method is-config="true" signature="setup()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:03 IST" name="setup" finished-at="2026-06-12T17:00:04 IST" duration-ms="919" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setup -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:04 IST" name="setUpTest" finished-at="2026-06-12T17:00:07 IST" duration-ms="3243" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testValidSignup()[pri:1, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:07 IST" name="testValidSignup" finished-at="2026-06-12T17:00:09 IST" duration-ms="2306" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testValidSignup -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:09 IST" name="setUpTest" finished-at="2026-06-12T17:00:09 IST" duration-ms="261" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testInvalidSignupEmptyAge()[pri:2, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:09 IST" name="testInvalidSignupEmptyAge" finished-at="2026-06-12T17:00:11 IST" duration-ms="1619" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testInvalidSignupEmptyAge -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:11 IST" name="setUpTest" finished-at="2026-06-12T17:00:11 IST" duration-ms="288" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testInvalidSignupShortPassword()[pri:3, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:11 IST" name="testInvalidSignupShortPassword" finished-at="2026-06-12T17:00:13 IST" duration-ms="1653" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testInvalidSignupShortPassword -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:13 IST" name="setUpTest" finished-at="2026-06-12T17:00:13 IST" duration-ms="200" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testInvalidSignupPasswordMismatch()[pri:4, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:13 IST" name="testInvalidSignupPasswordMismatch" finished-at="2026-06-12T17:00:15 IST" duration-ms="1544" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testInvalidSignupPasswordMismatch -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:15 IST" name="setUpTest" finished-at="2026-06-12T17:00:15 IST" duration-ms="187" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testInvalidSignupBadEmail()[pri:5, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:15 IST" name="testInvalidSignupBadEmail" finished-at="2026-06-12T17:00:17 IST" duration-ms="1644" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testInvalidSignupBadEmail -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:17 IST" name="setUpTest" finished-at="2026-06-12T17:00:17 IST" duration-ms="234" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testInvalidSignupEmailMismatch()[pri:6, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:17 IST" name="testInvalidSignupEmailMismatch" finished-at="2026-06-12T17:00:19 IST" duration-ms="1691" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testInvalidSignupEmailMismatch -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:19 IST" name="setUpTest" finished-at="2026-06-12T17:00:19 IST" duration-ms="195" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testInvalidSignupNoCountry()[pri:7, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:19 IST" name="testInvalidSignupNoCountry" finished-at="2026-06-12T17:00:20 IST" duration-ms="1289" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testInvalidSignupNoCountry -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:20 IST" name="setUpTest" finished-at="2026-06-12T17:00:20 IST" duration-ms="208" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testInvalidSignupNoGender()[pri:8, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:20 IST" name="testInvalidSignupNoGender" finished-at="2026-06-12T17:00:22 IST" duration-ms="1395" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testInvalidSignupNoGender -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:22 IST" name="setUpTest" finished-at="2026-06-12T17:00:22 IST" duration-ms="188" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testInvalidSignupEmptyInstitution()[pri:9, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:22 IST" name="testInvalidSignupEmptyInstitution" finished-at="2026-06-12T17:00:23 IST" duration-ms="1575" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testInvalidSignupEmptyInstitution -->
-        <test-method is-config="true" signature="setUpTest()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:23 IST" name="setUpTest" finished-at="2026-06-12T17:00:24 IST" duration-ms="196" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUpTest -->
-        <test-method signature="testInvalidSignupWithoutAcceptingTerms()[pri:10, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:24 IST" name="testInvalidSignupWithoutAcceptingTerms" finished-at="2026-06-12T17:00:25 IST" duration-ms="1476" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testInvalidSignupWithoutAcceptingTerms -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.framespace.test.SignupTest@ce5a68e]" started-at="2026-06-12T17:00:25 IST" name="tearDown" finished-at="2026-06-12T17:00:25 IST" duration-ms="289" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-      </class> <!-- com.framespace.test.SignupTest -->
-      <class name="com.framespace.test.CreateCourseTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.framespace.test.CreateCourseTest@5df417a7]" started-at="2026-06-12T17:00:34 IST" name="setUp" finished-at="2026-06-12T17:00:36 IST" duration-ms="2522" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="testCourseCreationFlow()[pri:0, instance:com.framespace.test.CreateCourseTest@5df417a7]" started-at="2026-06-12T17:00:36 IST" name="testCourseCreationFlow" finished-at="2026-06-12T17:01:07 IST" duration-ms="30954" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testCourseCreationFlow -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.framespace.test.CreateCourseTest@5df417a7]" started-at="2026-06-12T17:01:07 IST" name="tearDown" finished-at="2026-06-12T17:01:13 IST" duration-ms="5336" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.framespace.test.CreateCourseTest@5df417a7]" started-at="2026-06-12T17:01:13 IST" name="setUp" finished-at="2026-06-12T17:01:16 IST" duration-ms="3287" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="testCourseUpdateFlow()[pri:0, instance:com.framespace.test.CreateCourseTest@5df417a7]" started-at="2026-06-12T17:01:16 IST" name="testCourseUpdateFlow" finished-at="2026-06-12T17:01:32 IST" duration-ms="15854" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testCourseUpdateFlow -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.framespace.test.CreateCourseTest@5df417a7]" started-at="2026-06-12T17:01:32 IST" name="tearDown" finished-at="2026-06-12T17:01:37 IST" duration-ms="5428" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-      </class> <!-- com.framespace.test.CreateCourseTest -->
-    </test> <!-- Search Test -->
-  </suite> <!-- FrameSpace Suite -->
+      </class> <!-- com.framespace.test.ManageCourseTest -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
 </testng-results>

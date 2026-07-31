@@ -1,7 +1,5 @@
 package com.framespace.test;
 
-import java.time.Duration;
-
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
@@ -14,88 +12,65 @@ import com.framespace.utils.TestListener;
 @Listeners(TestListener.class)
 public class UpdateEmailTest {
 
-    WebDriver driver;
+	WebDriver driver;
 
-    LoginPage loginPage;
-    UpdateEmailPage updateEmailPage;
+	LoginPage loginPage;
+	UpdateEmailPage updateEmailPage;
 
-    private final String EMAIL = "testuser1@gmail.com";
-    private final String PASSWORD = "Harsh@123";
+	private final String EMAIL = "testuser1@gmail.com";
+	private final String PASSWORD = "Harsh@123";
 
-    @BeforeMethod
-    public void setUp() {
+	@BeforeClass
+	public void setUp() {
 
-        driver = new ChromeDriver();
+		driver = new ChromeDriver();
+		driver.manage().window().maximize();
 
-        driver.manage().window().maximize();
+		driver.get("https://fsui.framerspace.com/");
 
-        driver.manage().timeouts()
-                .implicitlyWait(Duration.ofSeconds(5));
+		loginPage = new LoginPage(driver);
+		updateEmailPage = new UpdateEmailPage(driver);
 
-        driver.get("https://fsui.framerspace.com/");
+		// Login only once
+		loginPage.clickLoginButtonOnHome();
+		loginPage.loginAs(EMAIL, PASSWORD);
+	}
 
-        loginPage = new LoginPage(driver);
-        updateEmailPage = new UpdateEmailPage(driver);
-    }
+	private void navigateToUpdateEmail() {
 
-    private void loginAndNavigateToUpdateEmail() {
+		updateEmailPage.handlePopups(); // Close login popups
 
-        loginPage.clickLoginButtonOnHome();
+		updateEmailPage.openUpdateEmailPopup();
+	}
 
-        loginPage.loginAs(
-                EMAIL,
-                PASSWORD);
+	@Test(priority = 1)
+	public void updateEmailWithExistingEmailTest() {
 
-        updateEmailPage.handlePopups();
+		navigateToUpdateEmail();
 
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+		updateEmailPage.updateEmail("skhharsh8@gmail.com");
+		updateEmailPage.saveEmail();
 
-        updateEmailPage.openUpdateEmailPopup();
-    }
+		Assert.assertTrue(updateEmailPage.isExistingEmailErrorDisplayed(),
+				"Expected existing email validation message was not displayed");
+	}
 
-    @Test(priority = 1)
-    public void updateEmailWithExistingEmailTest() {
+	@Test(priority = 2, dependsOnMethods = "updateEmailWithExistingEmailTest")
+	public void updateEmailSuccessfullyTest() {
 
-        loginAndNavigateToUpdateEmail();
+		// Same popup remains open
 
-        // Existing email of another user
-        updateEmailPage.updateEmail(
-                "skhharsh8@gmail.com");
+		updateEmailPage.updateEmail("testuser1@gmail.com");
+		updateEmailPage.saveEmail();
 
-        updateEmailPage.saveEmail();
+		Assert.assertTrue(updateEmailPage.isEmailUpdatedSuccessfully(), "Email update failed");
+	}
 
-        Assert.assertTrue(
-                updateEmailPage.isExistingEmailErrorDisplayed(),
-                "Expected error message was not displayed");
-    }
+	@AfterClass
+	public void tearDown() {
 
-    @Test(priority = 2, enabled = true)
-    public void updateEmailSuccessfullyTest() {
-
-        loginAndNavigateToUpdateEmail();
-
-        // Use only if you have a dedicated automation account
-        updateEmailPage.updateEmail(
-                "testuser1@gmail.com");
-
-        updateEmailPage.saveEmail();
-
-        Assert.assertTrue(
-                updateEmailPage.isEmailUpdatedSuccessfully(),
-                "Email update failed");
-    }
-
-    @AfterMethod
-    public void tearDown() throws InterruptedException {
-
-        Thread.sleep(5000);
-
-        if (driver != null) {
-            driver.quit();
-        }
-    }
+		if (driver != null) {
+			driver.quit();
+		}
+	}
 }

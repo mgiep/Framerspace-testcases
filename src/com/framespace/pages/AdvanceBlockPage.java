@@ -99,8 +99,19 @@ public class AdvanceBlockPage {
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
+		// Re-expand Advanced Blocks if double-clicking the header toggled it closed
+		if (driver.findElements(blockLocator).isEmpty()
+				|| !driver.findElements(blockLocator).get(0).isDisplayed()) {
+			java.util.List<WebElement> headers = driver.findElements(By.xpath("//*[contains(text(),'Advanced Blocks')]"));
+			if (!headers.isEmpty()) {
+				((JavascriptExecutor) driver).executeScript("arguments[0].click();", headers.get(0));
+				pause(1);
+			}
+		}
+
 		WebElement block = wait.until(ExpectedConditions.elementToBeClickable(blockLocator));
 
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", block);
 		((JavascriptExecutor) driver).executeScript("arguments[0].click();", block);
 
 		pause(1);

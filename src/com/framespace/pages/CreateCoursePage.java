@@ -1,356 +1,294 @@
 package com.framespace.pages;
 
 import java.time.Duration;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class CreateCoursePage {
-    WebDriver driver;
+	private final WebDriver driver;
+	private final WebDriverWait defaultWait;
 
-    public CreateCoursePage(WebDriver driver) {
-    	 this.driver = driver;
+	public CreateCoursePage(WebDriver driver) {
+		this.driver = driver;
+		this.defaultWait = new WebDriverWait(driver, Duration.ofSeconds(15));
 	}
-//    }
 
-    // Login elements
-    By loginButton = By.cssSelector(".buttonMain.null.secondary.undefined");
-    By emailField = By.id("email");
-    By passwordField = By.id("password");
-    By submitLogin = By.cssSelector("button[type='submit']");
-    // Popups
-    By popupResumeYes =
-            By.xpath("//button[contains(.,'Yes, Resume')]");
+	// ==========================
+	// LOCATORS
+	// ==========================
 
-    By popupStartOverNo =
-            By.xpath("//button[contains(.,'No, Start Over')]");
-    By popupClose = By.xpath("//button[.//svg[@data-testid='CloseIcon']]");
+	// Login elements
+	private final By loginButton = By.cssSelector(".buttonMain.null.secondary.undefined");
+	private final By emailField = By.id("email");
+	private final By passwordField = By.id("password");
+	private final By submitLogin = By.cssSelector("button[type='submit']");
 
-    // Advanced dropdown
-    By advancedDropdown = By.cssSelector(".advancedOption");
-    By createNewCourseOption =
-    	    By.xpath("//*[contains(text(),'Create New Course')]");
+	// Popups & Dialogs
+	private final By popupResumeHeader = By.xpath("//h2[contains(.,'Do you want to resume your course?')]");
+	private final By popupClose = By.xpath("//button[.//*[contains(@data-testid,'CloseIcon')]]");
+	private final By courseModalDialog = By.xpath("//div[@role='dialog'][.//*[contains(text(),'Create new course')]]");
 
-    // Course creation modal
-//    By courseNameField = By.id(":r1a:");
-    By courseNameField = By.name("title");
-    By courseDescription =
-            By.xpath("//div[contains(@class,'ql-editor')]");
-    By privacyDropdown = By.id("fs-privacy");
-    By cohortDropdown = By.id("cohort-visibilty");
-    By audienceDropdown = By.id("select-audience");
-    By languageDropdown = By.id("combo-box-demo");
-//    By durationField = By.id(":r1g:");
-    By durationField = By.name("durationHour");
+	// Navigation & Menus
+	private final By advancedDropdown = By.cssSelector(".advancedOption");
+	private final By createNewCourseOption = By.xpath("//*[contains(text(),'Create New Course')]");
+	private final By managedCoursesOption = By.xpath("//*[contains(text(),'Managed Courses')]");
+	private final By editCourseButton = By.xpath("//button[@aria-label='Edit course profile']");
 
-    // Toggles
-    By discussionToggle =
-            By.xpath("//span[text()='Show Discussion Forum']");
+	// Course Creation Form Fields
+	private final By courseNameField = By.name("title");
+	private final By courseDescription = By.xpath("//div[contains(@class,'ql-editor')]");
+	private final By audienceDropdown = By.id("select-audience");
+	private final By languageField = By.id("combo-box-demo");
+	private final By durationField = By.id("course-duration-hour");
 
-    By dashboardToggle =
-            By.xpath("//span[text()='Enable Learner Dashboard']");
+	// Feature Toggles (Checkboxes inside MUI Switches)
+	private final By discussionToggle = By.xpath("//input[@aria-label='Show Discussion Forum']");
+	private final By dashboardToggle = By.xpath("//input[@aria-label='Enable Learner Dashboard']");
+	// Course Cover Image Input (targets the hidden <input type="file"> directly)
+	private final By courseCoverImageInput = By.cssSelector(".course-cover-card input[type='file'].file-upload");
 
-    By certificationToggle =
-            By.xpath("//span[text()='Enable Certification']");
+	// Save button
+	private final By saveButton = By.cssSelector("button.save_cohort_button");
 
-    // Certification dropdowns
-    By primaryCertDropdown = By.id("certification");
-    By secondaryCertDropdown = By.id("signatory");
+	// ==========================
+	// ACTIONS
+	// ==========================
 
-    // Save button
-    By saveButton = By.cssSelector("button.save_cohort_button"); 
-    
-    // for test case fail 
-//    By saveButton = By.cssSelector("button.wrong-button");
-    
-    By successToast =
-            By.xpath("//*[contains(text(),'successfully')]");
-    
-    By managedCourse =
-            By.xpath("//div[contains(@class,'profileList') and normalize-space()='Managed Courses']");
-    By editCourseButton = By.xpath("//button[@aria-label='Edit course profile']");
+	public void login(String email, String password) {
+		defaultWait.until(ExpectedConditions.elementToBeClickable(loginButton)).click();
 
-    // Actions
-    public void login(String email, String password) {
+		WebElement emailInput = defaultWait.until(ExpectedConditions.visibilityOfElementLocated(emailField));
+		WebElement passwordInput = driver.findElement(passwordField);
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+		emailInput.clear();
+		emailInput.sendKeys(email);
 
-        wait.until(ExpectedConditions.elementToBeClickable(loginButton)).click();
+		passwordInput.clear();
+		passwordInput.sendKeys(password);
+		passwordInput.sendKeys(Keys.TAB);
 
-        WebElement emailInput = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(emailField));
-
-        WebElement passwordInput = driver.findElement(passwordField);
-
-        emailInput.clear();
-        emailInput.sendKeys(email);
-
-        passwordInput.clear();
-        passwordInput.sendKeys(password);
-
-        // Trigger blur event
-        passwordInput.sendKeys(Keys.TAB);
-
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        WebElement loginBtn = driver.findElement(submitLogin);
-
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("arguments[0].click();", loginBtn);
-    }
-
-   public void handlePopups() {
-
-    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-
-    try {
-
-        wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//h2[contains(.,'Do you want to resume your course?')]")));
-
-        WebElement closeBtn =
-                wait.until(ExpectedConditions.elementToBeClickable(
-                        By.xpath("//button[.//*[contains(@data-testid,'CloseIcon')]]")));
-
-        ((JavascriptExecutor) driver)
-                .executeScript("arguments[0].click();", closeBtn);
-
-        System.out.println("Resume popup closed");
-
-    } catch (Exception e) {
-        System.out.println("Resume popup not found");
-    }
-}
-   public void openCourseCreation() {
-
-    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-
-    WebElement advanceMenu =
-            wait.until(ExpectedConditions.visibilityOfElementLocated(advancedDropdown));
-
-    ((JavascriptExecutor) driver)
-            .executeScript("arguments[0].click();", advanceMenu);
-
-    System.out.println("Advanced menu clicked");
-
-    pause(3);
-
-    System.out.println("Create Course found: " +
-            driver.findElements(
-                    By.xpath("//*[contains(text(),'Create New Course')]")
-            ).size());
-
-    WebElement createCourse =
-            wait.until(ExpectedConditions.visibilityOfElementLocated(
-                    By.xpath("//*[contains(text(),'Create New Course')]")));
-
-    ((JavascriptExecutor) driver)
-            .executeScript("arguments[0].click();", createCourse);
-
-    System.out.println("Create Course clicked");
-
-    pause(3);
-}
-   
-   private void pause(int seconds) {
-	    try {
-	        Thread.sleep(seconds * 1000);
-	    } catch (InterruptedException e) {
-	        e.printStackTrace();
-	    }
+		WebElement loginBtn = defaultWait.until(ExpectedConditions.elementToBeClickable(submitLogin));
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", loginBtn);
 	}
-   
-   public void fillCourseDetails(String courseName, String description, String privacy, String cohort, String audience,
-        String language, String duration,
-        boolean enableDiscussion, boolean enableDashboard, boolean enableCertification,
-        int primaryCertIndex, int secondaryCertIndex) {
 
-    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
-    JavascriptExecutor js = (JavascriptExecutor) driver; // ✅ declared ONCE here only
+	public void handlePopups() {
+		try {
+			WebDriverWait quickWait = new WebDriverWait(driver, Duration.ofSeconds(3));
+			quickWait.until(ExpectedConditions.visibilityOfElementLocated(popupResumeHeader));
+			WebElement closeBtn = quickWait.until(ExpectedConditions.elementToBeClickable(popupClose));
+			((JavascriptExecutor) driver).executeScript("arguments[0].click();", closeBtn);
+			System.out.println("Resume popup closed");
+		} catch (Exception e) {
+			System.out.println("Resume popup not found");
+		}
+	}
 
-    // Course Name
-    WebElement courseField = wait.until(ExpectedConditions.elementToBeClickable(courseNameField));
-    courseField.click();
-    pause(1);
-    js.executeScript("arguments[0].value = '';", courseField);
-    for (char c : courseName.toCharArray()) {
-        courseField.sendKeys(String.valueOf(c));
-    }
-    js.executeScript(
-        "var nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
-        "nativeInputValueSetter.call(arguments[0], arguments[1]);" +
-        "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
-        "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
-        courseField, courseName
-    );
-    pause(1);
-    System.out.println("Course name value = " + courseField.getAttribute("value"));
+	public void openCourseCreation() {
+		WebElement advanceMenu = defaultWait.until(ExpectedConditions.elementToBeClickable(advancedDropdown));
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", advanceMenu);
+		System.out.println("Advanced menu clicked");
 
-    // Description
-    WebElement descriptionField = wait.until(ExpectedConditions.visibilityOfElementLocated(courseDescription));
-    descriptionField.click();
-    pause(1);
-    descriptionField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-    descriptionField.sendKeys(Keys.DELETE);
-    pause(1);
-    descriptionField.sendKeys(description);
-    pause(1);
+		WebElement createCourse = defaultWait.until(ExpectedConditions.elementToBeClickable(createNewCourseOption));
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", createCourse);
+		System.out.println("Create Course clicked");
 
-    // Privacy Dropdown
-    driver.findElement(privacyDropdown).click();
-    wait.until(ExpectedConditions.elementToBeClickable(
-            By.xpath("//li[text()='" + privacy + "']"))).click();
+		// Wait until course creation form is visible
+		defaultWait.until(ExpectedConditions.visibilityOfElementLocated(courseNameField));
+	}
 
-    // Duration
-    WebElement durationInput =
-            wait.until(ExpectedConditions.visibilityOfElementLocated(durationField));
+	// Keep existing signature working without cover image if needed
+	public void fillCourseDetails(String courseName, String description, String audience, String language,
+			String duration, boolean enableDiscussion, boolean enableDashboard) {
+		fillCourseDetails(courseName, description, audience, language, duration, enableDiscussion, enableDashboard,
+				null);
+	}
 
-    durationInput.sendKeys(Keys.CONTROL + "a");
-    durationInput.sendKeys(Keys.DELETE);
-    durationInput.sendKeys(duration);
-    pause(1);
+	// Overloaded method that accepts coverImagePath from your test data
+	public void fillCourseDetails(String courseName, String description, String audience, String language,
+			String duration, boolean enableDiscussion, boolean enableDashboard, String coverImagePath) {
 
-    // Cohort
-    driver.findElement(cohortDropdown).click();
-    wait.until(ExpectedConditions.elementToBeClickable(
-            By.xpath("//li[text()='" + cohort + "']"))).click();
+		JavascriptExecutor js = (JavascriptExecutor) driver;
 
-    // Audience
-    driver.findElement(audienceDropdown).click();
-    wait.until(ExpectedConditions.elementToBeClickable(
-            By.xpath("//li[contains(.,'" + audience + "')]"))).click();
-    driver.switchTo().activeElement().sendKeys(Keys.ESCAPE);
-    pause(1);
+		// 1. Course Name (Atomic setter + dispatch events)
+		WebElement courseField = defaultWait.until(ExpectedConditions.elementToBeClickable(courseNameField));
+		courseField.click();
+		js.executeScript(
+				"var setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;"
+						+ "setter.call(arguments[0], arguments[1]);"
+						+ "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
+						+ "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+				courseField, courseName);
 
-    // Language
-    WebElement languageInput = wait.until(ExpectedConditions.visibilityOfElementLocated(languageDropdown));
-    js.executeScript("arguments[0].scrollIntoView(true);", languageInput); // ✅ reusing js
-    languageInput.sendKeys(language);
-    pause(1);
-    wait.until(ExpectedConditions.elementToBeClickable(
-            By.xpath("//li[contains(.,'" + language + "')]"))).click();
-    pause(1);
+		// 2. Course Description (Quill rich-text editor)
+		WebElement descriptionField = defaultWait.until(ExpectedConditions.elementToBeClickable(courseDescription));
+		descriptionField.click();
+		descriptionField.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.DELETE);
+		descriptionField.sendKeys(description);
 
-    System.out.println(driver.findElements(By.cssSelector("input.MuiSwitch-input")).size());
+		// 3. Upload Cover Image (Required field *)
+		uploadCourseCoverImage(coverImagePath);
 
-    // Toggles — reusing same js variable ✅
-    if (enableDiscussion) {
-        js.executeScript("arguments[0].click();",
-                wait.until(ExpectedConditions.elementToBeClickable(discussionToggle)));
-        pause(1);
-    }
-    if (enableDashboard) {
-        js.executeScript("arguments[0].click();",
-                wait.until(ExpectedConditions.elementToBeClickable(dashboardToggle)));
-        pause(1);
-    }
-    if (enableCertification) {
-        js.executeScript("arguments[0].click();",
-                wait.until(ExpectedConditions.elementToBeClickable(certificationToggle)));
-        pause(1);
-    }
-    pause(1);
-}
-   
-   public void updateCourseDetails(
-	        String courseName,
-	        String description,
-	        String duration) {
+		// 4. Audience Dropdown (MUI Select Multiple)
+		WebElement audienceElem = defaultWait.until(ExpectedConditions.presenceOfElementLocated(audienceDropdown));
+		js.executeScript("arguments[0].scrollIntoView({block:'center'});", audienceElem);
+		defaultWait.until(ExpectedConditions.elementToBeClickable(audienceElem)).click();
 
-	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+		WebElement audienceOption = defaultWait
+				.until(ExpectedConditions.elementToBeClickable(By.xpath("//li[contains(.,'" + audience + "')]")));
+		audienceOption.click();
+		driver.switchTo().activeElement().sendKeys(Keys.ESCAPE);
 
-	    // Course Name
-	    WebElement courseField = wait.until(
-	            ExpectedConditions.elementToBeClickable(courseNameField));
+		// 5. Language Field (MUI Autocomplete)
+		WebElement langInput = defaultWait
+				.until(ExpectedConditions.visibilityOfElementLocated(By.id("combo-box-demo")));
+		js.executeScript("arguments[0].scrollIntoView({block:'center'});", langInput);
 
-	    courseField.sendKeys(Keys.CONTROL + "a");
-	    courseField.sendKeys(Keys.DELETE);
-	    courseField.sendKeys(courseName);
+		try {
+			WebElement openIndicator = driver.findElement(By.xpath(
+					"//*[@id='combo-box-demo']/following-sibling::div//button[contains(@class,'MuiAutocomplete-popupIndicator')]"));
+			js.executeScript("arguments[0].click();", openIndicator);
+		} catch (Exception ignored) {
+			langInput.sendKeys(Keys.ARROW_DOWN);
+		}
 
-	    // Description
-	    WebElement descriptionField = wait.until(
-	            ExpectedConditions.visibilityOfElementLocated(courseDescription));
+		js.executeScript("var setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;"
+				+ "setter.call(arguments[0], arguments[1]);"
+				+ "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
+				+ "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));", langInput, language);
 
-	    descriptionField.sendKeys(Keys.CONTROL + "a");
-	    descriptionField.sendKeys(Keys.DELETE);
-	    descriptionField.sendKeys(description);
+		try {
+			WebElement langOption = defaultWait.until(ExpectedConditions.elementToBeClickable(By.xpath(
+					"//ul[@role='listbox' or contains(@class,'MuiAutocomplete-listbox')]//li[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '"
+							+ language.toLowerCase().trim() + "')]")));
+			js.executeScript("arguments[0].click();", langOption);
+		} catch (Exception e) {
+			langInput.sendKeys(Keys.ENTER);
+			driver.switchTo().activeElement().sendKeys(Keys.ESCAPE);
+		}
 
-	    // Duration
-	    WebElement durationInput = wait.until(
-	            ExpectedConditions.visibilityOfElementLocated(durationField));
+		// 6. Course Duration
+		WebElement durationInput = defaultWait.until(ExpectedConditions.visibilityOfElementLocated(durationField));
+		js.executeScript("arguments[0].scrollIntoView({block:'center'});", durationInput);
+		durationInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.DELETE);
+		durationInput.sendKeys(duration);
 
-	    durationInput.sendKeys(Keys.CONTROL + "a");
-	    durationInput.sendKeys(Keys.DELETE);
-	    durationInput.sendKeys(duration);
+		// 7. Feature Toggles
+		if (enableDiscussion) {
+			WebElement toggle = driver.findElement(discussionToggle);
+			js.executeScript("arguments[0].scrollIntoView({block:'center'});", toggle);
+			if (!toggle.isSelected()) {
+				js.executeScript("arguments[0].click();", toggle);
+			}
+		}
+		if (enableDashboard) {
+			WebElement toggle = driver.findElement(dashboardToggle);
+			js.executeScript("arguments[0].scrollIntoView({block:'center'});", toggle);
+			if (!toggle.isSelected()) {
+				js.executeScript("arguments[0].click();", toggle);
+			}
+		}
+	}
+
+	public void updateCourseDetails(String courseName, String description, String duration) {
+		// Course Name
+		WebElement courseField = defaultWait.until(ExpectedConditions.elementToBeClickable(courseNameField));
+		courseField.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.DELETE);
+		courseField.sendKeys(courseName);
+
+		// Description
+		WebElement descriptionField = defaultWait.until(ExpectedConditions.elementToBeClickable(courseDescription));
+		descriptionField.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.DELETE);
+		descriptionField.sendKeys(description);
+
+		// Duration
+		WebElement durationInput = defaultWait.until(ExpectedConditions.visibilityOfElementLocated(durationField));
+		durationInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.DELETE);
+		durationInput.sendKeys(duration);
+	}
+
+	public void uploadCourseCoverImage(String imagePath) {
+		if (imagePath == null || imagePath.trim().isEmpty()) {
+			return;
+		}
+
+		java.io.File imageFile = new java.io.File(imagePath);
+		String absolutePath = imageFile.getAbsolutePath();
+
+		if (!imageFile.exists()) {
+			throw new RuntimeException("Course cover image not found at: " + absolutePath);
+		}
+
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+
+		// 1. Locate the file input inside .course-cover-card (works for both initial
+		// upload & Change Image input)
+		By coverInputLocator = By
+				.xpath("(//div[@role='dialog']//div[contains(@class,'course-cover-card')]//input[@type='file']"
+						+ " | //div[contains(@class,'course-cover-card')]//input[@type='file'])[last()]");
+
+		WebElement fileInput = defaultWait.until(ExpectedConditions.presenceOfElementLocated(coverInputLocator));
+		js.executeScript("arguments[0].scrollIntoView({block:'center'});", fileInput);
+
+		// Make hidden input interactable so Chromium registers sendKeys in both Create
+		// and Edit modes
+		js.executeScript("arguments[0].removeAttribute('hidden');" + "arguments[0].style.display='block';"
+				+ "arguments[0].style.visibility='visible';" + "arguments[0].style.opacity='1';"
+				+ "arguments[0].style.width='100px';" + "arguments[0].style.height='30px';", fileInput);
+
+		// 2. Attach the image file
+		fileInput.sendKeys(absolutePath);
+		System.out.println("Course cover image selected: " + absolutePath);
+
+		// 3. If the inner image Save popup appears (Create mode), click Save; if in
+		// Edit/Change Image mode where no inner Save shows, skip cleanly
+		By imageSaveButton = By.xpath(
+				"(//button[@type='button' and normalize-space()='Save' and not(contains(@class,'save_cohort_button'))])[last()]");
+
+		try {
+			WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(3));
+			WebElement imgSaveBtn = shortWait.until(ExpectedConditions.elementToBeClickable(imageSaveButton));
+			js.executeScript("arguments[0].click();", imgSaveBtn);
+			System.out.println("Image upload Save button clicked.");
+
+			shortWait.until(ExpectedConditions.invisibilityOf(imgSaveBtn));
+		} catch (Exception e) {
+			System.out.println(
+					"No separate image Save popup appeared (Change Image / direct mode); proceeding to main Save.");
+		}
 	}
 
 	public void saveCourse() {
+		WebElement save = defaultWait.until(ExpectedConditions.elementToBeClickable(saveButton));
+		((JavascriptExecutor) driver)
+				.executeScript("arguments[0].scrollIntoView({block:'center'}); arguments[0].click();", save);
 
-		// create error line for test
-
-//	   int x = 10 / 0;
-
-		pause(1);
-
-		WebElement save = driver.findElement(saveButton);
-
-		// error line for test error for listner
-
-//	    ((JavascriptExecutor)driver)
-//        .executeScript("arguments[0].click();", save);
-
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", save);
-
-		pause(1);
-
-		((JavascriptExecutor) driver).executeScript("arguments[0].click();", save);
+		// Wait for modal and backdrop to disappear so subsequent clicks are not
+		// intercepted
+		try {
+			defaultWait.until(ExpectedConditions.invisibilityOfElementLocated(courseModalDialog));
+		} catch (Exception ignored) {
+			// Modal may unmount instantly
+		}
 	}
-   
-   public void openManagedCourses() {
 
-	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+	public void openManagedCourses() {
+		WebElement advanceMenu = defaultWait.until(ExpectedConditions.elementToBeClickable(advancedDropdown));
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", advanceMenu);
 
-	    WebElement advanceMenu =
-	            wait.until(ExpectedConditions.visibilityOfElementLocated(advancedDropdown));
-
-	    ((JavascriptExecutor) driver)
-	            .executeScript("arguments[0].click();", advanceMenu);
-
-	    pause(3);
-
-	    WebElement managed =
-	            wait.until(ExpectedConditions.visibilityOfElementLocated(
-	                    By.xpath("//*[contains(text(),'Managed Courses')]")));
-
-	    ((JavascriptExecutor) driver)
-	            .executeScript("arguments[0].click();", managed);
-
-	    pause(1);
+		WebElement managed = defaultWait.until(ExpectedConditions.elementToBeClickable(managedCoursesOption));
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", managed);
 	}
-   public void editCourse() {
 
-	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	public void editCourse() {
+		WebElement edit = defaultWait.until(ExpectedConditions.elementToBeClickable(editCourseButton));
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", edit);
 
-	    WebElement edit =
-	            wait.until(ExpectedConditions.elementToBeClickable(editCourseButton));
-
-	    ((JavascriptExecutor) driver)
-	            .executeScript("arguments[0].click();", edit);
-
-	    pause(2);
+		// Wait until edit form inputs are ready
+		defaultWait.until(ExpectedConditions.visibilityOfElementLocated(courseNameField));
 	}
-//	public void fillCourseDetails(String string, String string2, String string3, String string4, String string5,
-//			String string6, boolean b, boolean c, boolean d, int i, int j) {
-//		// TODO Auto-generated method stub
-//		
-//	}
 }

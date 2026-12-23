@@ -1,9 +1,11 @@
 package com.framespace.pages;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -24,12 +26,14 @@ public class MediaBlockPage {
 	private By saveBlockButton = By.xpath("//button[normalize-space()='Save Block']");
 
 	private By imagesBlock = By.xpath("(//span[normalize-space()='Images'])[last()]");
+	
+	private By imagePreview = By.cssSelector("div.addImage img.imageBlock-imageUpload");
+
+	private By imageSaveButton = By.xpath("//div[contains(@class,'addImage')]//button[normalize-space()='Save']");
 
 	private By imageTextField = By.xpath("//input[@placeholder='Add Text']");
 
 	private By imageUploadField = By.xpath("//input[@type='file' and @accept='image/*']");
-
-	private By imageSaveButton = By.xpath("//button[normalize-space()='Save']");
 
 	private By webBookmarksBlock = By.xpath("//span[normalize-space()='Web Bookmarks']");
 
@@ -37,7 +41,7 @@ public class MediaBlockPage {
 
 	private By getContentButton = By.xpath("//button[normalize-space()='Get Content']");
 
-	private By webBookmarkSaveButton = By.xpath("//button[normalize-space()='Save block']");
+	private By webBookmarkSaveButton = By.xpath("//button[normalize-space()='Save block' or normalize-space()='Save Block']");
 
 	private By videoBlock = By.xpath("//span[normalize-space()='Video']");
 
@@ -46,7 +50,7 @@ public class MediaBlockPage {
 	private By videoUploadField = By.xpath("//input[@type='file' and contains(@accept,'video')]");
 
 	private By videoSaveButton = By.xpath("//button[normalize-space()='Save Block']");
-	
+
 	private By audioBlock = By.xpath("//span[normalize-space()='Audio']");
 
 	private By audioTitleField = By.xpath("//input[@placeholder='Title']");
@@ -54,7 +58,7 @@ public class MediaBlockPage {
 	private By audioUploadField = By.xpath("//input[@type='file' and contains(@accept,'audio')]");
 
 	private By audioSaveButton = By.xpath("//button[normalize-space()='Save Block']");
-	
+
 	private By fileBlock = By.xpath("//span[normalize-space()='File']");
 
 	private By fileTitleField = By.xpath("//input[@placeholder='Title']");
@@ -62,12 +66,13 @@ public class MediaBlockPage {
 	private By fileUploadField = By.xpath("//input[@type='file' and contains(@accept,'application/pdf')]");
 
 	private By fileSaveButton = By.xpath("//button[normalize-space()='Save Block']");
-	
+
 	private By gifBlock = By.xpath("//span[normalize-space()='GIF']");
 
 	private By gifSearchField = By.xpath("//input[@placeholder='Search for gifs']");
 
-	private By gifImages = By.xpath("//img[@alt='gif']");
+	private By gifImages = By.xpath(
+			"//img[contains(translate(@alt,'GIF','gif'),'gif') or contains(@src,'giphy') or contains(@src,'tenor')]");
 
 	// ==========================
 	// Common Methods
@@ -80,8 +85,6 @@ public class MediaBlockPage {
 			e.printStackTrace();
 		}
 	}
-	
-	
 
 	public void saveBlock() {
 
@@ -104,6 +107,16 @@ public class MediaBlockPage {
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 
+		// If Media Blocks accordion collapsed on double-toggle, expand it automatically
+		if (driver.findElements(blockLocator).isEmpty()
+				|| !driver.findElements(blockLocator).get(0).isDisplayed()) {
+			List<WebElement> mediaHeaders = driver.findElements(By.xpath("//*[contains(text(),'Media Blocks')]"));
+			if (!mediaHeaders.isEmpty()) {
+				((JavascriptExecutor) driver).executeScript("arguments[0].click();", mediaHeaders.get(0));
+				pause(1);
+			}
+		}
+
 		WebElement block = wait.until(ExpectedConditions.presenceOfElementLocated(blockLocator));
 
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", block);
@@ -116,31 +129,23 @@ public class MediaBlockPage {
 	}
 
 	public void selectImagesBlock() {
-
 		selectYourBlock(imagesBlock);
-
 		System.out.println("Images Block selected");
 	}
-	
+
 	public void selectAudioBlock() {
-
-	    selectYourBlock(audioBlock);
-
-	    System.out.println("Audio Block selected");
+		selectYourBlock(audioBlock);
+		System.out.println("Audio Block selected");
 	}
-	
+
 	public void selectFileBlock() {
-
-	    selectYourBlock(fileBlock);
-
-	    System.out.println("File Block selected");
+		selectYourBlock(fileBlock);
+		System.out.println("File Block selected");
 	}
-	
+
 	public void selectGifBlock() {
-
-	    selectYourBlock(gifBlock);
-
-	    System.out.println("GIF Block selected");
+		selectYourBlock(gifBlock);
+		System.out.println("GIF Block selected");
 	}
 
 	public void createImageBlock(String imagePath) {
@@ -159,34 +164,29 @@ public class MediaBlockPage {
 
 		pause(1);
 
-//        saveBlock();
-
 		System.out.println("Image Block created successfully");
 	}
-
+	
 	public void createImageBlock(String text, String imagePath) {
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 
 		if (text != null && !text.isEmpty()) {
-
 			WebElement textBox = wait.until(ExpectedConditions.elementToBeClickable(imageTextField));
-
 			textBox.clear();
 			textBox.sendKeys(text);
 		}
 
 		if (imagePath != null && !imagePath.isEmpty()) {
-
 			WebElement upload = wait.until(ExpectedConditions.presenceOfElementLocated(imageUploadField));
-
 			upload.sendKeys(imagePath);
 
-			pause(2);
+			// Wait until CloudFront upload completes and the preview image appears
+			wait.until(ExpectedConditions.visibilityOfElementLocated(imagePreview));
 		}
 
 		WebElement save = wait.until(ExpectedConditions.elementToBeClickable(imageSaveButton));
-
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", save);
 		((JavascriptExecutor) driver).executeScript("arguments[0].click();", save);
 
 		pause(2);
@@ -195,9 +195,7 @@ public class MediaBlockPage {
 	}
 
 	public void selectWebBookmarksBlock() {
-
 		selectYourBlock(webBookmarksBlock);
-
 		System.out.println("Web Bookmarks Block selected");
 	}
 
@@ -228,9 +226,7 @@ public class MediaBlockPage {
 	}
 
 	public void selectVideoBlock() {
-
 		selectYourBlock(videoBlock);
-
 		System.out.println("Video Block selected");
 	}
 
@@ -257,91 +253,88 @@ public class MediaBlockPage {
 
 		System.out.println("Video Block created successfully");
 	}
-	
+
 	public void createAudioBlock(String title, String audioPath) {
 
-	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 
-	    WebElement titleInput =
-	            wait.until(ExpectedConditions.elementToBeClickable(audioTitleField));
+		WebElement titleInput = wait.until(ExpectedConditions.elementToBeClickable(audioTitleField));
 
-	    titleInput.clear();
-	    titleInput.sendKeys(title);
+		titleInput.clear();
+		titleInput.sendKeys(title);
 
-	    WebElement upload =
-	            wait.until(ExpectedConditions.presenceOfElementLocated(audioUploadField));
+		WebElement upload = wait.until(ExpectedConditions.presenceOfElementLocated(audioUploadField));
 
-	    upload.sendKeys(audioPath);
+		upload.sendKeys(audioPath);
 
-	    pause(2);
+		pause(2);
 
-	    WebElement save =
-	            wait.until(ExpectedConditions.elementToBeClickable(audioSaveButton));
+		WebElement save = wait.until(ExpectedConditions.elementToBeClickable(audioSaveButton));
 
-	    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", save);
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", save);
 
-	    pause(2);
+		pause(2);
 
-	    System.out.println("Audio Block created successfully");
+		System.out.println("Audio Block created successfully");
 	}
-	
+
 	public void createFileBlock(String title, String filePath) {
 
-	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 
-	    WebElement titleInput =
-	            wait.until(ExpectedConditions.elementToBeClickable(fileTitleField));
+		WebElement titleInput = wait.until(ExpectedConditions.elementToBeClickable(fileTitleField));
 
-	    titleInput.clear();
-	    titleInput.sendKeys(title);
+		titleInput.clear();
+		titleInput.sendKeys(title);
 
-	    WebElement upload =
-	            wait.until(ExpectedConditions.presenceOfElementLocated(fileUploadField));
+		WebElement upload = wait.until(ExpectedConditions.presenceOfElementLocated(fileUploadField));
 
-	    upload.sendKeys(filePath);
+		upload.sendKeys(filePath);
 
-	    pause(2);
+		pause(2);
 
-	    WebElement save =
-	            wait.until(ExpectedConditions.elementToBeClickable(fileSaveButton));
+		WebElement save = wait.until(ExpectedConditions.elementToBeClickable(fileSaveButton));
 
-	    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", save);
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", save);
 
-	    pause(2);
+		pause(2);
 
-	    System.out.println("File Block created successfully");
+		System.out.println("File Block created successfully");
 	}
-	
+
 	public void createGifBlock(String keyword) {
 
-	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 
-	    // Search GIF
-	    WebElement search =
-	            wait.until(ExpectedConditions.elementToBeClickable(gifSearchField));
+		// Search GIF
+		WebElement search = wait.until(ExpectedConditions.elementToBeClickable(gifSearchField));
 
-	    search.clear();
-	    search.sendKeys(keyword);
+		search.clear();
+		search.sendKeys(keyword, Keys.ENTER);
 
-	    pause(3); // Wait for Giphy results
+		pause(3); // Wait for Giphy results
 
-	    // Get all GIFs
-	    java.util.List<WebElement> gifs =
-	            wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(gifImages));
+		// Get all GIFs
+		List<WebElement> gifs = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(gifImages));
 
-	    if (gifs.size() >= 4) {
+		if (gifs.size() >= 4) {
 
-	        ((JavascriptExecutor) driver).executeScript(
-	                "arguments[0].scrollIntoView({block:'center'});", gifs.get(3));
+			((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", gifs.get(3));
 
-	        ((JavascriptExecutor) driver).executeScript(
-	                "arguments[0].click();", gifs.get(3));
+			((JavascriptExecutor) driver).executeScript("arguments[0].click();", gifs.get(3));
 
-	        pause(2);
+			pause(2);
 
-	        System.out.println("4th GIF selected successfully");
-	    } else {
-	        throw new RuntimeException("Less than 4 GIFs found.");
-	    }
+			// Click Save Block if present after selecting a GIF
+			List<WebElement> saveBtns = driver.findElements(saveBlockButton);
+			if (!saveBtns.isEmpty() && saveBtns.get(0).isDisplayed()) {
+				((JavascriptExecutor) driver).executeScript("arguments[0].click();", saveBtns.get(0));
+				pause(1);
+			}
+
+			System.out.println("4th GIF selected successfully");
+		} else {
+			throw new RuntimeException("Less than 4 GIFs found.");
+		}
 	}
 }

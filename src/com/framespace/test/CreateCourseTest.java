@@ -1,72 +1,122 @@
 package com.framespace.test;
 
-import com.framespace.pages.CreateCoursePage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.annotations.*;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
+
+import com.framespace.base.BaseTest;
+import com.framespace.pages.CreateCoursePage;
+import com.framespace.pages.PopupPage;
 import com.framespace.utils.TestListener;
 
-import java.time.Duration;
 @Listeners(TestListener.class)
-public class CreateCourseTest {
+public class CreateCourseTest extends BaseTest {
 
-    WebDriver driver;
-    CreateCoursePage coursePage;
+    private CreateCoursePage coursePage;
+    private PopupPage popupPage;
 
-    @BeforeMethod
-    public void setUp() {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+    @BeforeClass
+    public void setupCreateCourse() {
         driver.get("https://fsui.framerspace.com/");
-        coursePage = new CreateCoursePage(driver); // Pass driver to page class
+
+        coursePage = new CreateCoursePage(driver);
+        popupPage = new PopupPage(driver);
+
+        // 1. Login using the verified flow
+        coursePage.login("testuser1@gmail.com", "Harsh@123");
+
+        // 2. Clear any blocking modal/resume dialogs
+        popupPage.closeAllPopups(2);
+
+        System.out.println("Login completed and post-login popups handled.");
     }
 
-    @Test
-    public void testCourseCreationFlow() {
-        coursePage.login("harsh@ephonon.com", "Harsh@123");
-        coursePage.handlePopups();
+    @DataProvider(name = "courseCreationData")
+    public Object[][] getCourseCreationData() {
+        return new Object[][] {
+            {
+                "Digital Citizenship Essentials",                // courseName
+                "This is an automated test course description.", // description
+                "Teachers",                                      // audience
+                "English",                                       // language
+                "60",                                            // duration
+                true,                                            // enableDiscussion
+                true,                                            // enableDashboard
+                "testdata/Course1.jpg"   // coverImagePath
+            }
+        };
+    }
+
+    @DataProvider(name = "courseUpdateData")
+    public Object[][] getCourseUpdateData() {
+        return new Object[][] {
+            {
+                "Digital Citizenship Essentials Updated",        // updatedCourseName
+                "Updated by Selenium Automation",                // updatedDescription
+                "90",                                            // updatedDuration
+                "testdata/Course2.jpg" // updatedCoverImagePath (set null if not updating image)
+            }
+        };
+    }
+
+    @Test(priority = 1, dataProvider = "courseCreationData")
+    public void testCourseCreationFlow(String courseName, String description, String audience,
+            String language, String duration, boolean enableDiscussion,
+            boolean enableDashboard, String coverImagePath) {
+
+        // Defensive check: clear any unexpected residual dialogs
+        if (popupPage.isPopupDisplayed()) {
+            popupPage.closeAllPopups(1);
+        }
+
+        // Open Course Creation modal
         coursePage.openCourseCreation();
 
-        // Fill course details with specific values
+        // Fill course details including cover image from test data
         coursePage.fillCourseDetails(
-            "Digital Citizenship Essentials",     // Course Name
-            "This is an automated test course description.", // Description
-            "Private",                            // Privacy
-            "Facilitated",                        // Cohort Visibility
-            "Teachers",                           // Audience
-            "English",                            // Language
-            "60",                                  // Duration
-            true, true, true,                      // Toggles: Discussion, Dashboard, Certification
-            1, 1                                   // Certification dropdown indices
+            courseName,
+            description,
+            audience,
+            language,
+            duration,
+            enableDiscussion,
+            enableDashboard,
+            coverImagePath
         );
 
+        // Save course
         coursePage.saveCourse();
+        System.out.println("Course creation completed successfully.");
     }
-    
-    @Test
 
-public void testCourseUpdateFlow() {
+    @Test(priority = 2, dependsOnMethods = "testCourseCreationFlow", dataProvider = "courseUpdateData")
+    public void testCourseUpdateFlow(String updatedName, String updatedDescription,
+            String updatedDuration, String updatedCoverImagePath) {
 
-    coursePage.login("harsh@ephonon.com", "Harsh@123");
+        // Defensive check: clear any unexpected residual dialogs
+        if (popupPage.isPopupDisplayed()) {
+            popupPage.closeAllPopups(1);
+        }
 
-    coursePage.handlePopups();
+        // Navigate to Managed Courses
+        coursePage.openManagedCourses();
 
-    coursePage.openManagedCourses();
+        // Edit course
+        coursePage.editCourse();
 
-    coursePage.editCourse();
+        // Update details
+        coursePage.updateCourseDetails(
+            updatedName,
+            updatedDescription,
+            updatedDuration
+        );
 
-    coursePage.updateCourseDetails(
-            "Digital Citizenship Essentials Updated",
-            "Updated by Selenium Automation",
-            "90");
+        // Update cover image if provided in test data
+        coursePage.uploadCourseCoverImage(updatedCoverImagePath);
 
-    coursePage.saveCourse();
-}
-    @AfterMethod
-    public void tearDown() throws InterruptedException{
-    	Thread.sleep(5000);
-        driver.quit();
+        // Save updates
+        coursePage.saveCourse();
+        System.out.println("Course update completed successfully.");
     }
 }

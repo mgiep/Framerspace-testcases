@@ -1,11 +1,17 @@
 package com.framespace.test;
 
+import java.time.Duration;
+import java.util.HashSet;
+import java.util.Set;
+
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import com.framespace.base.BaseTest;
 import com.framespace.pages.CreateCoursePage;
 import com.framespace.pages.ManageCoursePage;
+import com.framespace.pages.PopupPage;
 
 public class ManageCourseTest extends BaseTest {
 
@@ -15,25 +21,55 @@ public class ManageCourseTest extends BaseTest {
 	private String parentWindow;
 
 	// ==========================
+	// TAB HELPERS
+	// ==========================
+
+	private String switchToNewTab(Set<String> previousHandles) {
+		new WebDriverWait(driver, Duration.ofSeconds(15))
+				.until(d -> d.getWindowHandles().size() > previousHandles.size());
+
+		for (String handle : driver.getWindowHandles()) {
+			if (!previousHandles.contains(handle)) {
+				driver.switchTo().window(handle);
+				return handle;
+			}
+		}
+		throw new IllegalStateException("No new tab found after waiting.");
+	}
+
+	private void cleanupChildTabs() {
+		if (parentWindow == null) {
+			return;
+		}
+		for (String handle : driver.getWindowHandles()) {
+			if (!handle.equals(parentWindow)) {
+				driver.switchTo().window(handle);
+				driver.close();
+			}
+		}
+		driver.switchTo().window(parentWindow);
+	}
+
+	// ==========================
 	// Open Managed Courses
 	// ==========================
 
 	private void openManagedCourses() {
-
 		driver.get("https://fsui.framerspace.com/");
 
 		course = new CreateCoursePage(driver);
 		manageCourse = new ManageCoursePage(driver);
+		PopupPage popupPage = new PopupPage(driver);
 
 		course.login("testuser1@gmail.com", "Harsh@123");
-		course.handlePopups();
+
+		// Clear popups so the top navbar isn't blocked by a modal overlay
+		popupPage.closeAllPopups(2);
 
 		manageCourse.clickAdvance();
 		manageCourse.clickManagedCourses();
 
-		// Save the Manage Courses tab
 		parentWindow = driver.getWindowHandle();
-
 		System.out.println("Managed Courses Page Opened Successfully");
 	}
 
@@ -50,255 +86,187 @@ public class ManageCourseTest extends BaseTest {
 
 	@Test(priority = 1)
 	public void verifyCopyCourseLink() {
-
 		manageCourse.clickCopyCourseLink();
-
 		System.out.println("Copy Course Link button clicked successfully.");
 	}
 
-//
 	@Test(priority = 2)
 	public void verifyViewCourse() throws Exception {
+		try {
+			Set<String> before = new HashSet<>(driver.getWindowHandles());
+			manageCourse.clickViewCourse();
+			switchToNewTab(before);
 
-		manageCourse.clickViewCourse();
+			System.out.println("View Course URL : " + driver.getCurrentUrl());
 
-		Thread.sleep(3000);
+			manageCourse.clickEnrollNowIfAvailable();
 
-		// Switch to the newly opened tab
-		for (String window : driver.getWindowHandles()) {
-			if (!window.equals(parentWindow)) {
-				driver.switchTo().window(window);
-				break;
-			}
+			driver.close();
+			driver.switchTo().window(parentWindow);
+			Thread.sleep(2000);
+
+			System.out.println("Returned to Manage Courses");
+		} finally {
+			cleanupChildTabs();
 		}
-
-		System.out.println("View Course URL : " + driver.getCurrentUrl());
-
-		// Close View Course tab
-		driver.close();
-
-		// Return to Manage Courses tab
-		driver.switchTo().window(parentWindow);
-
-		Thread.sleep(2000);
-
-		System.out.println("Returned to Manage Courses");
 	}
 
-//
 	@Test(priority = 3)
 	public void verifySimpleAssessmentDashboard() {
-
 		driver.switchTo().window(parentWindow);
 
 		manageCourse.clickAssessmentDashboard();
-
 		manageCourse.selectSimpleAssessmentRule();
-
 		manageCourse.enterMinimumScore("80");
-
 		manageCourse.clickSave();
-
 		manageCourse.closeAssessmentDashboard();
 
 		System.out.println("Simple Assessment Rule verified successfully.");
 	}
 
-//    
 	@Test(priority = 4)
 	public void verifyAdvancedAssessmentDashboard() {
-
 		driver.switchTo().window(parentWindow);
 
 		manageCourse.clickAssessmentDashboard();
-
 		manageCourse.selectAdvancedAssessmentRule();
 
 		manageCourse.enterDomainAPercentage("30");
 		manageCourse.enterDomainBPercentage("40");
 		manageCourse.enterDomainCPercentage("70");
 
-		// Click Add Assessment Domain
 		manageCourse.clickAddAssessmentDomain();
-
-		// Click final Save
 		manageCourse.clickSave();
-
-		// Close popup
 		manageCourse.closeAssessmentDashboard();
 
 		System.out.println("Advanced Assessment Rule verified successfully.");
 	}
 
 	@Test(priority = 5)
-	public void verifyApproveLearnerRequest() {
-
-//        driver.switchTo().window(parentWindow);
+	public void verifyApproveLearnerRequest() throws Exception {
+		driver.switchTo().window(parentWindow);
+		driver.navigate().refresh();
+		Thread.sleep(2000);
 
 		manageCourse.approveLearnerRequestIfAvailable();
-
 		System.out.println("Approve Learner Request test completed.");
-
 		manageCourse.closeLearnerRequestPopupIfOpen();
 	}
 
-//    
 	@Test(priority = 6)
 	public void verifyCreateDiscussionTopic() throws Exception {
+		try {
+			driver.switchTo().window(parentWindow);
 
-		driver.switchTo().window(parentWindow);
+			Set<String> before = new HashSet<>(driver.getWindowHandles());
+			manageCourse.clickAddDiscussion();
+			switchToNewTab(before);
 
-		manageCourse.clickAddDiscussion();
+			manageCourse.clickCreateTopic();
+			manageCourse.enterTopicTitle("Automation Discussion Topic");
+			manageCourse.enterTopicDescription("This discussion topic was created using Selenium automation.");
+			manageCourse.clickCreateTopicButton();
 
-		Thread.sleep(3000);
+			Thread.sleep(3000);
 
-		manageCourse.switchToDiscussionTab();
+			driver.close();
+			driver.switchTo().window(parentWindow);
+			Thread.sleep(2000);
 
-		manageCourse.clickCreateTopic();
-
-		manageCourse.enterTopicTitle("Automation Discussion Topic");
-
-		manageCourse.enterTopicDescription("This discussion topic was created using Selenium automation.");
-
-		manageCourse.clickCreateTopicButton();
-
-		Thread.sleep(3000);
-
-		// Close Discussion tab
-		driver.close();
-
-		// Return to Manage Course tab
-		driver.switchTo().window(parentWindow);
-
-		Thread.sleep(2000);
-
-		System.out.println("Returned to Manage Course tab.");
-		System.out.println("Discussion Topic created successfully.");
+			System.out.println("Returned to Manage Course tab.");
+			System.out.println("Discussion Topic created successfully.");
+		} finally {
+			cleanupChildTabs();
+		}
 	}
 
 	@Test(priority = 7)
 	public void verifyViewAndCopyJsonLink() throws Exception {
+		try {
+			driver.switchTo().window(parentWindow);
 
-		driver.switchTo().window(parentWindow);
+			// 1. Open Duplicate / Backup tab (Tab 2)
+			Set<String> beforeBackup = new HashSet<>(driver.getWindowHandles());
+			manageCourse.clickCopyBackupTranslate();
+			String copyBackupTab = switchToNewTab(beforeBackup);
 
-		// Open Copy, Backup & Translate page
-		manageCourse.clickCopyBackupTranslate();
+			// Export JSON
+			manageCourse.clickExportAsJson();
 
-		Thread.sleep(2000);
+			// 2. Open JSON in new tab (Tab 3)
+			Set<String> beforeJson = new HashSet<>(driver.getWindowHandles());
+			manageCourse.clickViewJson();
+			switchToNewTab(beforeJson);
 
-		// Switch to Copy/Backup tab
-		manageCourse.switchToNewestTab();
+			System.out.println("JSON URL : " + driver.getCurrentUrl());
 
-		String copyBackupTab = driver.getWindowHandle();
+			// Close JSON tab (Tab 3) and return to Tab 2
+			driver.close();
+			driver.switchTo().window(copyBackupTab);
+			Thread.sleep(2000);
 
-		// Export JSON
-		manageCourse.clickExportAsJson();
+			// Copy JSON Link
+			manageCourse.clickCopyJsonLink();
+			Thread.sleep(2000);
+			System.out.println("JSON Link copied successfully.");
 
-		// Open JSON in new tab
-		manageCourse.clickViewJson();
+			// Translate Course
+			manageCourse.selectTranslateFromLanguage("English");
+			manageCourse.selectTranslateTargetLanguage("Hindi");
+			manageCourse.clickTranslateSubmit();
 
-		Thread.sleep(2000);
+			Thread.sleep(4000);
+			System.out.println("Course translation submitted successfully.");
 
-		// Switch to JSON tab
-		manageCourse.switchToNewestTab();
+			// Close Tab 2 and return to Tab 1
+			driver.close();
+			driver.switchTo().window(parentWindow);
+			Thread.sleep(2000);
 
-		System.out.println("JSON URL : " + driver.getCurrentUrl());
-
-		// Close JSON tab
-		driver.close();
-
-		// Return to Copy/Backup tab
-		driver.switchTo().window(copyBackupTab);
-
-		Thread.sleep(2000);
-
-		// Copy JSON Link
-		manageCourse.clickCopyJsonLink();
-
-		Thread.sleep(2000);
-
-		System.out.println("JSON Link copied successfully.");
-
-		// ==========================
-		// Translate Course
-		// ==========================
-
-		manageCourse.selectTranslateFromLanguage("English");
-
-		manageCourse.selectTranslateTargetLanguage("Hindi");
-
-		manageCourse.clickTranslateSubmit();
-
-		Thread.sleep(4000);
-
-		System.out.println("Course translation submitted successfully.");
-
-		// Close Copy/Backup tab
-		driver.close();
-
-		// Return to Manage Courses
-		driver.switchTo().window(parentWindow);
-
-		Thread.sleep(2000);
-
-		System.out.println("Returned to Manage Courses.");
+			System.out.println("Returned to Manage Courses.");
+		} finally {
+			cleanupChildTabs();
+		}
 	}
 
 	@Test(priority = 8)
 	public void verifyCreateCopyCourse() throws Exception {
+		try {
+			driver.switchTo().window(parentWindow);
 
-		driver.switchTo().window(parentWindow);
+			// 1. Open Duplicate / Backup tab (Tab 2)
+			Set<String> beforeBackup = new HashSet<>(driver.getWindowHandles());
+			manageCourse.clickCopyBackupTranslate();
+			String copyBackupTab = switchToNewTab(beforeBackup);
 
-		// Open Copy, Backup & Translate page
-		manageCourse.clickCopyBackupTranslate();
+			// Click Create Copy Course
+			manageCourse.clickCreateCopyCourse();
+			Thread.sleep(2000);
 
-		Thread.sleep(2000);
+			// Enter copied course title and create copy
+			manageCourse.createCourseCopy("Automation Copy Course");
+			Thread.sleep(2000);
 
-		// Switch to Copy/Backup tab
-		manageCourse.switchToNewestTab();
+			// Click OK on success popup
+			Set<String> beforeOk = new HashSet<>(driver.getWindowHandles());
+			manageCourse.clickCopySuccessOk();
+			Thread.sleep(2000);
 
-		String copyBackupTab = driver.getWindowHandle();
+			// Switch if clicking OK opened a 3rd tab; otherwise stay on the navigated tab
+			if (driver.getWindowHandles().size() > beforeOk.size()) {
+				switchToNewTab(beforeOk);
+			}
 
-		// Click Create Copy Course
-		manageCourse.clickCreateCopyCourse();
+			System.out.println("Copied Course URL : " + driver.getCurrentUrl());
 
-		Thread.sleep(2000);
+			// 2. Enroll in the newly copied course (Enroll Now -> Self-Directed Cohort)
+			manageCourse.clickEnrollNowIfAvailable();
 
-		// Enter copied course title and create copy
-		manageCourse.createCourseCopy("Automation Copy Course");
-
-		Thread.sleep(2000);
-
-		// Click OK on success popup
-		manageCourse.clickCopySuccessOk();
-
-		Thread.sleep(2000);
-
-		// Switch to copied course tab
-		manageCourse.switchToNewestTab();
-
-//		String copiedCourseTab = driver.getWindowHandle();
-
-		System.out.println("Copied Course URL : " + driver.getCurrentUrl());
-
-//		Thread.sleep(2000);
-
-		// Close copied course tab (Tab 3)
-		driver.close();
-
-		// Back to Copy/Backup tab (Tab 2)
-		driver.switchTo().window(copyBackupTab);
-
-		System.out.println("Returned to Copy/Backup tab.");
-
-//		Thread.sleep(2000);
-
-		// Close Copy/Backup tab (Tab 2)
-		driver.close();
-
-		// Back to Parent tab (Tab 1)
-		driver.switchTo().window(parentWindow);
-		
-		System.out.println("Returned to Manage Courses.");
+			// Close any opened child tabs and return to Manage Courses (Tab 1)
+			cleanupChildTabs();
+			System.out.println("Returned to Manage Courses.");
+		} finally {
+			cleanupChildTabs();
+		}
 	}
 }

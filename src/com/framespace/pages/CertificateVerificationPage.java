@@ -9,7 +9,6 @@ import org.openqa.selenium.WebElement;
 
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import java.util.List;
 
 public class CertificateVerificationPage {
 
@@ -26,105 +25,92 @@ public class CertificateVerificationPage {
 
 	// Popup
 	By resumePopupClose = By.xpath("//button[.//*[contains(@data-testid,'CloseIcon')]]");
-	// Verify Certificate
-	By advancedDropdown = By.cssSelector(".advancedOption");
 
-	By verifyCertificate = By
-			.xpath("//div[contains(@class,'profileList') and normalize-space()='Verify Certificate']");;
+	// Advanced & Menu Locators
+	By advancedDropdown = By.xpath(
+			"//*[contains(@class,'advancedOption') or contains(text(),'Advanced') or contains(@id,'advanced') or @aria-label='Advanced']");
 
-	By certificateName = By.xpath("//input[@placeholder='Name on Certificate (Use English / Latin Script)']");
+	By verifyCertificate = By.xpath(
+			"//*[(self::div or self::li or self::span or self::a or self::p) and normalize-space()='Verify Certificate']");
 
-	By verificationCode = By.xpath("//input[@placeholder='Verification Code']");
+	// Certificate Modal Locators (Matched directly from actual DOM)
+	By certificateModal = By.cssSelector(".certificate-verification-popup");
+	By certificateName = By.id("certificate-holder-name");
+	By verificationCode = By.id("certificate-verification-code");
+	By verifyButton = By.cssSelector(".certificate-verify-button");
 
-	By verifyButton = By.xpath("//button[contains(text(),'Verify')]");
-
-	// Update locator after checking actual success message
+	// Success message
 	By successMessage = By
 			.xpath("//*[contains(text(),'The certificate with the provided verification code and the name exists.')]");
 
 	public void handlePopups() {
-
 		try {
-
 			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-
 			WebElement closeBtn = wait.until(ExpectedConditions.elementToBeClickable(resumePopupClose));
-
-			((JavascriptExecutor) driver).executeScript("arguments[0].click();", closeBtn);
-
+			try {
+				closeBtn.click();
+			} catch (Exception clickEx) {
+				((JavascriptExecutor) driver).executeScript("arguments[0].click();", closeBtn);
+			}
 			System.out.println("Resume popup closed");
-
-			pause(2);
-
 		} catch (Exception e) {
-
 			System.out.println("No popup found");
 		}
 	}
 
-	private void pause(int seconds) {
-		try {
-			Thread.sleep(seconds * 1000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
-	}
-
 	public void openVerifyCertificate() {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-
+		// 1. Open Advanced dropdown
 		WebElement advanceMenu = wait.until(ExpectedConditions.elementToBeClickable(advancedDropdown));
-
-		((JavascriptExecutor) driver).executeScript("arguments[0].click();", advanceMenu);
-
+		try {
+			advanceMenu.click();
+		} catch (Exception e) {
+			((JavascriptExecutor) driver).executeScript("arguments[0].click();", advanceMenu);
+		}
 		System.out.println("Advanced menu clicked");
 
-		pause(2);
-
-		// Debug: Print all menu items
-		List<WebElement> items = driver.findElements(By.xpath("//div[contains(@class,'profileList')]"));
-
-		System.out.println("Menu Items Found: " + items.size());
-
-		for (WebElement item : items) {
-			System.out.println("Item: " + item.getText());
-		}
-
+		// 2. Click Verify Certificate
 		WebElement verifyCert = wait.until(ExpectedConditions.elementToBeClickable(verifyCertificate));
-
-		((JavascriptExecutor) driver).executeScript("arguments[0].click();", verifyCert);
-
+		try {
+			verifyCert.click();
+		} catch (Exception e) {
+			((JavascriptExecutor) driver).executeScript("arguments[0].click();", verifyCert);
+		}
 		System.out.println("Verify Certificate clicked");
 
-		pause(2);
+		// 3. Ensure the verification modal popup is visible
+		wait.until(ExpectedConditions.visibilityOfElementLocated(certificateModal));
 	}
 
 	public void enterCertificateName(String name) {
-
-		driver.findElement(certificateName).sendKeys(name);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		WebElement input = wait.until(ExpectedConditions.visibilityOfElementLocated(certificateName));
+		input.clear();
+		input.sendKeys(name);
 	}
 
 	public void enterVerificationCode(String code) {
-
-		driver.findElement(verificationCode).sendKeys(code);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		WebElement input = wait.until(ExpectedConditions.visibilityOfElementLocated(verificationCode));
+		input.clear();
+		input.sendKeys(code);
 	}
 
 	public void clickVerify() {
-
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-
 		WebElement verifyBtn = wait.until(ExpectedConditions.elementToBeClickable(verifyButton));
-
-		((JavascriptExecutor) driver).executeScript("arguments[0].click();", verifyBtn);
-
-		pause(5);
+		try {
+			verifyBtn.click();
+		} catch (Exception e) {
+			((JavascriptExecutor) driver).executeScript("arguments[0].click();", verifyBtn);
+		}
 	}
 
 	public boolean isVerificationSuccessful() {
-
 		try {
-			return driver.findElement(successMessage).isDisplayed();
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+			return wait.until(ExpectedConditions.visibilityOfElementLocated(successMessage)).isDisplayed();
 		} catch (Exception e) {
 			return false;
 		}

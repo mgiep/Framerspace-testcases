@@ -6,6 +6,7 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 import com.framespace.pages.LoginPage;
+import com.framespace.pages.PopupPage;
 import com.framespace.pages.UpdateEmailPage;
 import com.framespace.utils.TestListener;
 
@@ -15,6 +16,7 @@ public class UpdateEmailTest {
 	WebDriver driver;
 
 	LoginPage loginPage;
+	PopupPage popupPage;
 	UpdateEmailPage updateEmailPage;
 
 	private final String EMAIL = "testuser1@gmail.com";
@@ -29,17 +31,16 @@ public class UpdateEmailTest {
 		driver.get("https://fsui.framerspace.com/");
 
 		loginPage = new LoginPage(driver);
+		popupPage = new PopupPage(driver);
 		updateEmailPage = new UpdateEmailPage(driver);
 
-		// Login only once
+		// Login only once and close post-login popups via PopupPage
 		loginPage.clickLoginButtonOnHome();
 		loginPage.loginAs(EMAIL, PASSWORD);
+		popupPage.closeAllPopups(4);
 	}
 
 	private void navigateToUpdateEmail() {
-
-		updateEmailPage.handlePopups(); // Close login popups
-
 		updateEmailPage.openUpdateEmailPopup();
 	}
 
@@ -59,7 +60,6 @@ public class UpdateEmailTest {
 	public void updateEmailSuccessfullyTest() {
 
 		// Same popup remains open
-
 		updateEmailPage.updateEmail("testuser1@gmail.com");
 		updateEmailPage.saveEmail();
 

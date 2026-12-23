@@ -1,6 +1,7 @@
 package com.framespace.pages;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -67,8 +68,8 @@ public class BasicBlockPage {
 
 	private By blockCarouselBlock = By.xpath("//div[@role='button'][.//span[normalize-space()='Block Carousel']]");
 
-	private By createdModuleContainer = By
-			.xpath("//div[@class='module-title' and normalize-space()='Automation Module']");
+	// Matches 'Automation Module' regardless of tag (div, span, h3, etc.) or extra classes
+	private By createdModuleContainer = By.xpath("//*[normalize-space()='Automation Module']");
 
 	private void pause(int seconds) {
 		try {
@@ -520,8 +521,12 @@ public class BasicBlockPage {
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 
-		WebElement module = wait.until(ExpectedConditions.elementToBeClickable(createdModuleContainer));
+		wait.until(ExpectedConditions.presenceOfElementLocated(createdModuleContainer));
 
+		List<WebElement> modules = driver.findElements(createdModuleContainer);
+		WebElement module = modules.get(modules.size() - 1);
+
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", module);
 		((JavascriptExecutor) driver).executeScript("arguments[0].click();", module);
 
 		pause(2);

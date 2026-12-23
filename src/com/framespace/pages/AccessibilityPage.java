@@ -1,4 +1,4 @@
-package com.framespace.test;
+package com.framespace.pages;
 
 import org.openqa.selenium.By;
 import org.testng.Assert;
@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 
 import com.framespace.base.BaseTest;
 
-public class AccessibilityTest extends BaseTest {
+public class AccessibilityPage extends BaseTest {
 
 	@BeforeMethod
 	public void setUpTest() {

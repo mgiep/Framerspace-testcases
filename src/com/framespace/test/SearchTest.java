@@ -1,46 +1,41 @@
 package com.framespace.test;
 
-//import java.time.Duration;
-
-//import org.openqa.selenium.support.ui.WebDriverWait;
-//import org.testng.Assert;
+import org.testng.Assert;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.framespace.base.BaseTest;
 import com.framespace.pages.SearchPage;
+import com.framespace.utils.TestListener;
 
-
+@Listeners(TestListener.class)
 public class SearchTest extends BaseTest {
 
-    @Test
+    private SearchPage searchPage;
+
+    @BeforeClass
+    public void initPage() {
+        searchPage = new SearchPage(driver);
+    }
+
+    @Test(priority = 1)
     public void testSearchFunctionality() throws InterruptedException {
         driver.get("https://fsui.framerspace.com/");
-        SearchPage searchPage = new SearchPage(driver);
-  
-        // Step 1: Search for a valid term
+
         searchPage.clickSearch();
         searchPage.enterSearchText("Biodiversity");
         searchPage.clickSearchButton();
-        Thread.sleep(5000);
-//        Assert.assertTrue(searchPage.waitForBiodiversityResult(), "Biodiversity result not displayed!");
 
-        // Step 2: Clear and search with special characters
-//        searchPage.clearSearchBox();
-//        searchPage.enterSearchText("!@#$%^&*()");
-//        searchPage.clickSearchButton();
-
-        // Step 3: Go back if error message appears (handled in page class)
-        // You said no error assertion is needed, so just rely on method behavior
+        Assert.assertTrue(searchPage.waitForBiodiversityResult(), "Biodiversity result not displayed!");
+        Thread.sleep(2000); // Keep search results visible briefly before closing
     }
 
-    @Test
+    @Test(priority = 2)
     public void testSearchWithSpecialSymbols() throws InterruptedException {
         driver.get("https://fsui.framerspace.com/");
-        SearchPage searchPage = new SearchPage(driver);
 
-        // Perform special symbol search and auto-handle error
         searchPage.searchWithSpecialSymbolAndHandleError("!@#$%^&*()");
-        Thread.sleep(5000);
+        Thread.sleep(1500);
     }
 }
-

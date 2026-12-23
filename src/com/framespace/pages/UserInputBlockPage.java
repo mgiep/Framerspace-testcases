@@ -1,16 +1,15 @@
 package com.framespace.pages;
 
-import java.util.List;
-
 import java.time.Duration;
+import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.openqa.selenium.interactions.Actions;
 
 public class UserInputBlockPage {
 
@@ -117,11 +116,13 @@ public class UserInputBlockPage {
 
 	private final By peerDescriptionField = By.xpath("//textarea[@placeholder='Description/Hints']");
 
-	private final By peerEvaluationNeededField = By.id("noOfNeededPE");
+	private final By peerEvaluationNeededField = By
+			.xpath("//input[@aria-label='Number of Peer Evaluation Needed']");
 
-	private final By peerModerationNeededField = By.id("noOfNeededPM");
+	private final By peerModerationNeededField = By
+			.xpath("//input[@aria-label='Number of Peer Moderation Needed']");
 
-	private final By aiThresholdTimeField = By.id("aiThresholdTime");
+	private final By aiThresholdTimeField = By.xpath("//input[@aria-label='AI Threshold Time']");
 
 	private final By generateAIResponsesButton = By
 			.xpath("//button[contains(normalize-space(),'Generate 5 AI Responses')]");
@@ -172,6 +173,12 @@ public class UserInputBlockPage {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
+	}
+
+	private void clearAndType(WebElement element, String value) {
+		element.click();
+		element.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+		element.sendKeys(value);
 	}
 
 	public void saveBlock() {
@@ -258,23 +265,22 @@ public class UserInputBlockPage {
 
 	public void clickInsertBlankAndAddOption() {
 
-    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 
-    WebElement btn = wait.until(
-            ExpectedConditions.elementToBeClickable(insertBlankAndAddOptionButton));
+		WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(insertBlankAndAddOptionButton));
 
-    ((JavascriptExecutor) driver).executeScript(
-            "arguments[0].scrollIntoView({block:'center'});", btn);
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", btn);
 
-    pause(1);
+		pause(1);
 
-    // Normal Selenium click
-    btn.click();
+		// Normal Selenium click
+		btn.click();
 
-    System.out.println("Insert Blank button clicked");
+		System.out.println("Insert Blank button clicked");
 
-    pause(2);
-}
+		pause(2);
+	}
+
 	// ==========================
 	// Select Methods
 	// ==========================
@@ -493,51 +499,43 @@ public class UserInputBlockPage {
 		System.out.println("Fill in the Blanks Block created");
 	}
 
-public void createAdvancedFillInTheBlanksBlock(String question,
-        String description,
-        String answer,
-        String option1,
-        String option2,
-        String option3,
-        String option4) {
+	public void createAdvancedFillInTheBlanksBlock(String question, String description, String answer, String option1,
+			String option2, String option3, String option4) {
 
-    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 
-    // Question
-    WebElement questionTxt = wait.until(
-            ExpectedConditions.visibilityOfElementLocated(questionField));
-    questionTxt.clear();
-    questionTxt.sendKeys(question);
+		// Question
+		WebElement questionTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(questionField));
+		questionTxt.clear();
+		questionTxt.sendKeys(question);
 
-    // Description
-    WebElement descriptionTxt = wait.until(
-            ExpectedConditions.visibilityOfElementLocated(descriptionField));
-    descriptionTxt.clear();
-    descriptionTxt.sendKeys(description);
+		// Description
+		WebElement descriptionTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(descriptionField));
+		descriptionTxt.clear();
+		descriptionTxt.sendKeys(description);
 
-    // Click Insert Blank and Add Option
-    clickInsertBlankAndAddOption();
+		// Click Insert Blank and Add Option
+		clickInsertBlankAndAddOption();
 
-    pause(2);
+		pause(2);
 
-    // Get all answer fields
-    List<WebElement> answers = wait.until(
-            ExpectedConditions.numberOfElementsToBeMoreThan(answerFields, 0));
+		// Get all answer fields
+		List<WebElement> answers = wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(answerFields, 0));
 
-    System.out.println("Answer fields found = " + answers.size());
+		System.out.println("Answer fields found = " + answers.size());
 
-    // Fill Answer 1
-    WebElement answerField = answers.get(0);
+		// Fill Answer 1
+		WebElement answerField = answers.get(0);
 
-    ((JavascriptExecutor) driver).executeScript(
-            "arguments[0].scrollIntoView({block:'center'});", answerField);
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", answerField);
 
-    answerField.click();
-    answerField.clear();
-    answerField.sendKeys(answer);
+		answerField.click();
+		answerField.clear();
+		answerField.sendKeys(answer);
 
-    System.out.println("Answer 1 filled successfully");
-}
+		System.out.println("Answer 1 filled successfully");
+	}
+
 	public void createMatchTheFollowingBlock(String title, String description,
 
 			String leftImage1, String leftText1, String rightImage1, String rightText1,
@@ -718,20 +716,20 @@ public void createAdvancedFillInTheBlanksBlock(String question,
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-// Question
+		// Question
 		WebElement questionTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(textResponseQuestionField));
 
 		questionTxt.clear();
 		questionTxt.sendKeys(question);
 
-// Description
+		// Description
 		WebElement descriptionTxt = wait
 				.until(ExpectedConditions.visibilityOfElementLocated(textResponseDescriptionField));
 
 		descriptionTxt.clear();
 		descriptionTxt.sendKeys(description);
 
-// Correct Answers
+		// Correct Answers
 		WebElement answerTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(correctAnswersField));
 
 		answerTxt.clear();
@@ -779,35 +777,29 @@ public void createAdvancedFillInTheBlanksBlock(String question,
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-// Question
+		// Question
 		WebElement questionTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(peerQuestionField));
 
 		questionTxt.clear();
 		questionTxt.sendKeys(question);
 
-// Description
+		// Description
 		WebElement descriptionTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(peerDescriptionField));
 
 		descriptionTxt.clear();
 		descriptionTxt.sendKeys(description);
 
-// Peer Evaluation Needed
+		// Peer Evaluation Needed
 		WebElement peField = wait.until(ExpectedConditions.visibilityOfElementLocated(peerEvaluationNeededField));
+		clearAndType(peField, peerEvaluation);
 
-		peField.clear();
-		peField.sendKeys(peerEvaluation);
-
-// Peer Moderation Needed
+		// Peer Moderation Needed
 		WebElement pmField = wait.until(ExpectedConditions.visibilityOfElementLocated(peerModerationNeededField));
+		clearAndType(pmField, peerModeration);
 
-		pmField.clear();
-		pmField.sendKeys(peerModeration);
-
-// AI Threshold Time
+		// AI Threshold Time
 		WebElement thresholdField = wait.until(ExpectedConditions.visibilityOfElementLocated(aiThresholdTimeField));
-
-		thresholdField.clear();
-		thresholdField.sendKeys(aiThresholdTime);
+		clearAndType(thresholdField, aiThresholdTime);
 
 		pause(1);
 
@@ -831,13 +823,13 @@ public void createAdvancedFillInTheBlanksBlock(String question,
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-// Title
+		// Title
 		WebElement titleTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(audioTitleField));
 
 		titleTxt.clear();
 		titleTxt.sendKeys(title);
 
-// Description
+		// Description
 		WebElement descriptionTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(audioDescriptionField));
 
 		descriptionTxt.clear();
@@ -852,13 +844,13 @@ public void createAdvancedFillInTheBlanksBlock(String question,
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-// Title
+		// Title
 		WebElement titleTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(videoTitleField));
 
 		titleTxt.clear();
 		titleTxt.sendKeys(title);
 
-// Description
+		// Description
 		WebElement descriptionTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(videoDescriptionField));
 
 		descriptionTxt.clear();
@@ -873,13 +865,13 @@ public void createAdvancedFillInTheBlanksBlock(String question,
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-// Title
+		// Title
 		WebElement titleTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(uploadFileTitleField));
 
 		titleTxt.clear();
 		titleTxt.sendKeys(title);
 
-// Description
+		// Description
 		WebElement descriptionTxt = wait
 				.until(ExpectedConditions.visibilityOfElementLocated(uploadFileDescriptionField));
 
@@ -895,13 +887,13 @@ public void createAdvancedFillInTheBlanksBlock(String question,
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-// URL
+		// URL
 		WebElement urlTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(fsFormUrlField));
 
 		urlTxt.clear();
 		urlTxt.sendKeys(url);
 
-// Position Label
+		// Position Label
 		WebElement positionTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(fsFormPositionLabelField));
 
 		positionTxt.clear();
@@ -916,13 +908,13 @@ public void createAdvancedFillInTheBlanksBlock(String question,
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-// URL
+		// URL
 		WebElement urlTxt = wait.until(ExpectedConditions.visibilityOfElementLocated(surveyMonkeyUrlField));
 
 		urlTxt.clear();
 		urlTxt.sendKeys(url);
 
-// Position Label
+		// Position Label
 		WebElement positionTxt = wait
 				.until(ExpectedConditions.visibilityOfElementLocated(surveyMonkeyPositionLabelField));
 
@@ -947,8 +939,5 @@ public void createAdvancedFillInTheBlanksBlock(String question,
 
 		System.out.println("Empathy Game Block created");
 	}
-	// ==========================
-	// Additional Methods (Optional)
-	// ==========================
 
 }

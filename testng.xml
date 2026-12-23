@@ -8,16 +8,36 @@
 		<classes>
 
 			<class name="com.framespace.test.SearchTest" />
-			<class name="com.framespace.test.LoginTest" />
-			<class name="com.framespace.test.SignupTest" />
-			<class name="com.framespace.test.ForgotpassTest" />
-			<class name="com.framespace.test.CreateCourseTest" />
-			<class name="com.framespace.test.AccessibilityTest" />
-			<class name="com.framespace.test.UpdateEmailTest" />
-			<class name="com.framespace.test.UpdateProfileTest" />
-			<class name="com.framespace.test.CourseEditorTest" />
-			<class name="com.framespace.test.ManageCourseTest" />
-			<class name="com.framespace.test.ManageCohortsTest" />
+			<class
+				name="com.framespace.test.LoginTest" />
+			<class
+				name="com.framespace.test.SignupTest" />
+			<class
+				name="com.framespace.test.ForgotpassTest" />
+			<class
+				name="com.framespace.test.AccessibilityTest" />
+			<class
+				name="com.framespace.test.UpdateEmailTest" />
+			<class
+				name="com.framespace.test.UpdateProfileTest" />
+			<class
+				name="com.framespace.test.CreateCourseTest" />
+			<class 
+			     name="com.framespace.test.ResumeCourseTest" />
+			<class
+				name="com.framespace.test.CourseEditorTest" />
+			<class
+				name="com.framespace.test.ManageCourseTest" />
+			<class
+				name="com.framespace.test.ManageCohortTest" />
+			<class
+				name="com.framespace.test.BasicBlockTest" />
+			<class
+				name="com.framespace.test.MediaBlockTest" />
+			<class
+				name="com.framespace.test.AdvanceBlockTest" />
+			<class
+				name="com.framespace.test.UserInputBlockTest" />
 		</classes>
 	</test>
 </suite>

@@ -1,235 +1,255 @@
 package com.framespace.test;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.framespace.base.BaseTest;
-
-import org.testng.annotations.Listeners;
 import com.framespace.utils.TestListener;
 
 @Listeners(TestListener.class)
 public class AccessibilityTest extends BaseTest {
 
+	private WebDriverWait wait;
+
 	@BeforeMethod
 	public void setUpTest() {
 
 		driver.get("https://fsui.framerspace.com/");
+		wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 
-		// Open accessibility widget if needed
-		driver.findElement(By.xpath("//*[@id=\"accessibility-widget-root\"]/div/button")).click();
+		By widgetBtnLocator = By.cssSelector("button.widget-toggle[aria-label='Open Accessibility Menu'], "
+				+ "button[aria-label*='Accessibility' i], " + "button.widget-toggle");
+
+		WebElement widgetToggle = wait.until(ExpectedConditions.visibilityOfElementLocated(widgetBtnLocator));
+		((JavascriptExecutor) driver)
+				.executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", widgetToggle);
+
+		String expanded = widgetToggle.getAttribute("aria-expanded");
+		if (!"true".equalsIgnoreCase(expanded)) {
+			try {
+				wait.until(ExpectedConditions.elementToBeClickable(widgetToggle)).click();
+			} catch (Exception e) {
+				((JavascriptExecutor) driver).executeScript("arguments[0].click();", widgetToggle);
+			}
+		}
+
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.widget-panel")));
 	}
 
-	private void verifyLevelCardLevels(String cardName) throws InterruptedException {
-
-		// for test case test fail
-
-//    	 int x = 10 / 0;
-
-		By card = By.cssSelector("div[aria-label='Select " + cardName + " card']");
-
-		By level = By
-				.xpath("//div[@aria-label='Select " + cardName + " card']//span[contains(@class,'aw-option-level')]");
-
-		System.out.println("Initial : " + driver.findElement(level).getText());
-
-		driver.findElement(card).click();
-		Thread.sleep(500);
-
-		System.out.println("After 1st click : " + driver.findElement(level).getText());
-
-		driver.findElement(card).click();
-		Thread.sleep(500);
-
-		System.out.println("After 2nd click : " + driver.findElement(level).getText());
-
-		driver.findElement(card).click();
-		Thread.sleep(500);
-
-		System.out.println("After 3rd click : " + driver.findElement(level).getText());
+	private By levelCardLocator(String cardName) {
+		return By.xpath(
+				"//div[contains(@class,'aw-options-grid')]//button[starts-with(@aria-label, '" + cardName + ",')]");
 	}
 
-	private void verifyToggle(String toggleName) throws InterruptedException {
-
-		By toggle = By.cssSelector("button[aria-label='Toggle " + toggleName + "']");
-
-		String before = driver.findElement(toggle).getText();
-
-		driver.findElement(toggle).click();
-
-		Thread.sleep(500);
-
-		String after = driver.findElement(toggle).getText();
-
-		Assert.assertNotEquals(after, before);
-
-		System.out.println("✅ " + toggleName + " verified.");
+	private By levelTextLocator(String cardName) {
+		return By.xpath("//div[contains(@class,'aw-options-grid')]//button[starts-with(@aria-label, '" + cardName
+				+ ",')]//span[contains(@class,'aw-option-level')]");
 	}
 
-	@Test(priority = 3)
-	public void verifyInvertColorsFeature() throws InterruptedException {
-
-		By invertColorsCard = By.cssSelector("div[aria-label='Select Invert Colors card']");
-
-		By invertColorsLevel = By
-				.xpath("//div[@aria-label='Select Invert Colors card']//span[contains(@class,'aw-option-level')]");
-
-		String beforeLevel = driver.findElement(invertColorsLevel).getText();
-
-		System.out.println("Before Click : " + beforeLevel);
-
-		driver.findElement(invertColorsCard).click();
-
-		Thread.sleep(500);
-
-		String afterLevel = driver.findElement(invertColorsLevel).getText();
-
-		System.out.println("After Click : " + afterLevel);
-
-		Assert.assertNotEquals(afterLevel, beforeLevel, "Invert Colors level did not change");
-
-		System.out.println("✅ Invert Colors accessibility feature verified.");
+	private void safeClick(By locator) {
+		WebElement el = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+		((JavascriptExecutor) driver)
+				.executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", el);
+		try {
+			wait.until(ExpectedConditions.elementToBeClickable(el)).click();
+		} catch (Exception e) {
+			((JavascriptExecutor) driver).executeScript("arguments[0].click();", el);
+		}
 	}
 
-	@Test(priority = 4)
-	public void verifyInvertColorsLevels() throws InterruptedException {
+	private void verifyLevelCardLevels(String cardName) {
+		By card = levelCardLocator(cardName);
+		By level = levelTextLocator(cardName);
 
-		By invertColorsCard = By.cssSelector("div[aria-label='Select Invert Colors card']");
+		WebElement cardEl = wait.until(ExpectedConditions.visibilityOfElementLocated(card));
+		String initialAria = cardEl.getAttribute("aria-label");
+		String initialTitle = cardEl.getAttribute("data-aw-title");
+		String initialText = driver.findElement(level).getText().trim();
+		System.out.println(cardName + " Initial : " + initialText + " (" + initialAria + ") | " + initialTitle);
 
-		By invertColorsLevel = By
-				.xpath("//div[@aria-label='Select Invert Colors card']//span[contains(@class,'aw-option-level')]");
+		for (int i = 1; i <= 3; i++) {
+			String prevAria = driver.findElement(card).getAttribute("aria-label");
+			String prevTitle = driver.findElement(card).getAttribute("data-aw-title");
+			safeClick(card);
+			wait.until(d -> {
+				WebElement current = d.findElement(card);
+				String curAria = current.getAttribute("aria-label");
+				String curTitle = current.getAttribute("data-aw-title");
+				return !prevAria.equals(curAria) || (prevTitle != null && !prevTitle.equals(curTitle));
+			});
+			WebElement updated = driver.findElement(card);
+			String currentAria = updated.getAttribute("aria-label");
+			String currentTitle = updated.getAttribute("data-aw-title");
+			String currentText = driver.findElement(level).getText().trim();
+			System.out.println(cardName + " After click " + i + " : " + currentText + " (" + currentAria + ") | " + currentTitle);
+		}
+	}
 
-		Assert.assertEquals(driver.findElement(invertColorsLevel).getText(), "Default");
+	private void verifyToggle(String toggleName) {
+		By toggle = By.cssSelector("button[role='switch'][aria-label='" + toggleName + "']");
 
-		driver.findElement(invertColorsCard).click();
-		Thread.sleep(500);
+		WebElement el = wait.until(ExpectedConditions.presenceOfElementLocated(toggle));
+		String beforeChecked = el.getAttribute("aria-checked");
 
-		Assert.assertEquals(driver.findElement(invertColorsLevel).getText(), "Low");
+		safeClick(toggle);
 
-		driver.findElement(invertColorsCard).click();
-		Thread.sleep(500);
+		wait.until(d -> !beforeChecked.equals(d.findElement(toggle).getAttribute("aria-checked")));
+		String afterChecked = driver.findElement(toggle).getAttribute("aria-checked");
 
-		Assert.assertEquals(driver.findElement(invertColorsLevel).getText(), "Medium");
-
-		driver.findElement(invertColorsCard).click();
-		Thread.sleep(500);
-
-		Assert.assertEquals(driver.findElement(invertColorsLevel).getText(), "High");
-
-		System.out.println("✅ Invert Colors levels verified successfully.");
+		Assert.assertNotEquals(afterChecked, beforeChecked, toggleName + " toggle did not change");
+		System.out.println("✅ " + toggleName + " verified (" + beforeChecked + " -> " + afterChecked + ").");
 	}
 
 	@Test(priority = 1)
-	public void verifyBiggerText() throws InterruptedException {
+	public void verifyBiggerText() {
 		verifyLevelCardLevels("Bigger Text");
 	}
 
 	@Test(priority = 2)
-	public void verifyContrast() throws InterruptedException {
+	public void verifyContrast() {
 		verifyLevelCardLevels("Contrast");
 	}
 
+	@Test(priority = 3)
+	public void verifyInvertColorsFeature() {
+		By invertColorsCard = levelCardLocator("Invert Colors");
+		By invertColorsLevel = levelTextLocator("Invert Colors");
+
+		String beforeLevel = wait.until(ExpectedConditions.visibilityOfElementLocated(invertColorsLevel)).getText()
+				.trim();
+		System.out.println("Before Click : " + beforeLevel);
+
+		safeClick(invertColorsCard);
+
+		wait.until(d -> !d.findElement(invertColorsLevel).getText().trim().equals(beforeLevel));
+		String afterLevel = driver.findElement(invertColorsLevel).getText().trim();
+		System.out.println("After Click : " + afterLevel);
+
+		Assert.assertNotEquals(afterLevel, beforeLevel, "Invert Colors level did not change");
+		System.out.println("✅ Invert Colors accessibility feature verified.");
+	}
+
+	@Test(priority = 4)
+	public void verifyInvertColorsLevels() {
+		By invertColorsCard = levelCardLocator("Invert Colors");
+		By invertColorsLevel = levelTextLocator("Invert Colors");
+
+		Assert.assertEquals(
+				wait.until(ExpectedConditions.visibilityOfElementLocated(invertColorsLevel)).getText().trim(),
+				"Default");
+
+		safeClick(invertColorsCard);
+		wait.until(ExpectedConditions.textToBe(invertColorsLevel, "Low"));
+
+		safeClick(invertColorsCard);
+		wait.until(ExpectedConditions.textToBe(invertColorsLevel, "Medium"));
+
+		safeClick(invertColorsCard);
+		wait.until(ExpectedConditions.textToBe(invertColorsLevel, "High"));
+
+		System.out.println("✅ Invert Colors levels verified successfully.");
+	}
+
 	@Test(priority = 5)
-	public void verifyGrayscale() throws InterruptedException {
+	public void verifyGrayscale() {
 		verifyLevelCardLevels("Grayscale");
 	}
 
 	@Test(priority = 6)
-	public void verifyHighlightLinks() throws InterruptedException {
+	public void verifyHighlightLinks() {
 		verifyLevelCardLevels("Highlight Links");
 	}
 
 	@Test(priority = 7)
-	public void verifyTextSpacing() throws InterruptedException {
+	public void verifyTextSpacing() {
 		verifyLevelCardLevels("Text Spacing");
 	}
 
 	@Test(priority = 8)
-	public void verifyLineHeight() throws InterruptedException {
+	public void verifyLineHeight() {
 		verifyLevelCardLevels("Line Height");
 	}
 
 	@Test(priority = 9)
-	public void verifyTextAlign() throws InterruptedException {
+	public void verifyTextAlign() {
 		verifyLevelCardLevels("Text Align");
 	}
 
 	@Test(priority = 10)
-	public void verifySaturation() throws InterruptedException {
+	public void verifySaturation() {
 		verifyLevelCardLevels("Saturation");
 	}
 
 	@Test(priority = 11)
-	public void verifyBigCursor() throws InterruptedException {
+	public void verifyBigCursor() {
 		verifyToggle("Big Cursor");
 	}
 
 	@Test(priority = 12)
-	public void verifyReadingGuide() throws InterruptedException {
+	public void verifyReadingGuide() {
 		verifyToggle("Reading Guide");
 	}
 
 	@Test(priority = 13)
-	public void verifyDyslexiaFriendly() throws InterruptedException {
+	public void verifyDyslexiaFriendly() {
 		verifyToggle("Dyslexia Friendly");
 	}
 
 	@Test(priority = 14)
-	public void verifyTooltips() throws InterruptedException {
+	public void verifyTooltips() {
 		verifyToggle("Tooltips");
 	}
 
 	@Test(priority = 15)
-	public void verifyHideImages() throws InterruptedException {
+	public void verifyHideImages() {
 		verifyToggle("Hide Images");
 	}
 
 	@Test(priority = 16)
-	public void verifyTextToSpeech() throws InterruptedException {
+	public void verifyTextToSpeech() {
 		verifyToggle("Text to Speech");
 	}
 
 	@Test(priority = 17)
-	public void verifyAnimations() throws InterruptedException {
+	public void verifyAnimations() {
 		verifyToggle("Animations");
 	}
 
 	@Test(priority = 18)
-	public void verifyOversizedWidget() throws InterruptedException {
+	public void verifyOversizedWidget() {
+		By toggle = By.cssSelector("button[role='switch'][aria-label='Oversized Widget']");
 
-		By toggle = By.cssSelector("button[aria-label='Toggle oversized widget']");
+		String before = wait.until(ExpectedConditions.visibilityOfElementLocated(toggle)).getAttribute("aria-checked");
+		safeClick(toggle);
 
-		String before = driver.findElement(toggle).getAttribute("aria-pressed");
+		wait.until(d -> !before.equals(d.findElement(toggle).getAttribute("aria-checked")));
+		String after = driver.findElement(toggle).getAttribute("aria-checked");
 
-		driver.findElement(toggle).click();
-
-		Thread.sleep(100);
-
-		String after = driver.findElement(toggle).getAttribute("aria-pressed");
-
-		Assert.assertNotEquals(after, before);
-
-		System.out.println("✅ Oversized Widget verified.");
+		Assert.assertNotEquals(after, before, "Oversized Widget toggle did not change");
+		System.out.println("✅ Oversized Widget verified (" + before + " -> " + after + ").");
 	}
 
 	@Test(priority = 19)
-	public void verifyResetAllSettings() throws InterruptedException {
+	public void verifyResetAllSettings() {
+		By invertColorsCard = levelCardLocator("Invert Colors");
+		By invertColorsLevel = levelTextLocator("Invert Colors");
 
-		driver.findElement(By.cssSelector("div[aria-label='Select Invert Colors card']")).click();
+		safeClick(invertColorsCard);
+		wait.until(d -> !d.findElement(invertColorsLevel).getText().trim().equals("Default"));
 
-		Thread.sleep(100);
+		safeClick(By.cssSelector("button.aw-reset-button"));
+		wait.until(ExpectedConditions.textToBe(invertColorsLevel, "Default"));
 
-		driver.findElement(By.cssSelector("button.aw-reset-button")).click();
-
-		Thread.sleep(100);
-
-		String level = driver
-				.findElement(By.xpath(
-						"//div[@aria-label='Select Invert Colors card']//span[contains(@class,'aw-option-level')]"))
-				.getText();
-
+		String level = driver.findElement(invertColorsLevel).getText().trim();
 		Assert.assertEquals(level, "Default");
 
 		System.out.println("✅ Reset All Settings verified.");

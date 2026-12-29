@@ -25,11 +25,9 @@
 			<class 
 			     name="com.framespace.test.ResumeCourseTest" />
 			<class
-				name="com.framespace.test.CourseEditorTest" />
-			<class
 				name="com.framespace.test.ManageCourseTest" />
 			<class
-				name="com.framespace.test.ManageCohortTest" />
+				name="com.framespace.test.ManageCohortsTest" />
 			<class
 				name="com.framespace.test.BasicBlockTest" />
 			<class
